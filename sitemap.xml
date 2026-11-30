@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  
+  <!-- Home Page -->
+  <url>
+    <loc>https://www.cbscolleges.in/</loc>
+    <lastmod>2026-11-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.cbscolleges.in/assets/images/logo.png</image:loc>
+      <image:title>CBS College of Pharmacy &amp; Technology Official Logo</image:title>
+      <image:caption>CBS College of Pharmacy and Technology emblem</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.cbscolleges.in/assets/images/cbs_campus_gate.webp</image:loc>
+      <image:title>CBS College Faridabad Campus Gate</image:title>
+    </image:image>
+  </url>
+
+  <!-- Semester Toppers & Academic Hall of Fame -->
+  <url>
+    <loc>https://www.cbscolleges.in/semester-toppers.html</loc>
+    <lastmod>2026-11-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.cbscolleges.in/assets/images/logo.png</image:loc>
+      <image:title>CBS Academic Merit &amp; Semester Toppers</image:title>
+    </image:image>
+  </url>
+
+  <!-- Campus Activities & Events Gallery -->
+  <url>
+    <loc>https://www.cbscolleges.in/events-activities.html</loc>
+    <lastmod>2026-11-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.cbscolleges.in/assets/images/gallery/events/event_1.jpg</image:loc>
+      <image:title>CBS College Diwali Celebration and Cultural Events</image:title>
+    </image:image>
+  </url>
+
+</urlset>

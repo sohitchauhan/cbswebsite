@@ -1,0 +1,10 @@
+# Robots.txt for CBS College of Pharmacy & Technology
+# Official Domain: https://www.cbscolleges.in/
+
+User-agent: *
+Allow: /
+Disallow: /admin-leads
+Disallow: /api/
+
+# Sitemap Location
+Sitemap: https://www.cbscolleges.in/sitemap.xml

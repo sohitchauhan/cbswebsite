@@ -1,0 +1,16 @@
+# Local files & logs
+leads.json
+*.log
+fullpage.png
+screenshot.png
+
+# Scripts
+copy_pdfs.ps1
+render_posters.ps1
+server.ps1
+
+# System & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
