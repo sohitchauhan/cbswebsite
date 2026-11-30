@@ -224,20 +224,12 @@
   }
   </script>
 
-  <!-- Fonts & Icons (Poppins Google Font) -->
+  <!-- Fonts & Icons (Poppins Google Font - Performance Optimized) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
     rel="stylesheet" />
-
-  <!-- Lucide Icons Script (Local with CDN fallback) -->
-  <script src="./js/lucide.min.js"></script>
-  <script>
-    if (typeof lucide === "undefined") {
-      document.write('<script src="https://unpkg.com/lucide@latest"><\/script>');
-    }
-  </script>
 
   <!-- Custom Stylesheet -->
   <link rel="stylesheet" href="./css/style.css" />
@@ -972,7 +964,7 @@
               <h4>Our Vision</h4>
             </div>
             <div class="charter-open-frame" onclick="openCharterLightbox('vision')" title="Click to view full size">
-              <img src="./assets/images/about/cbs-vision-poster.jpg" alt="CBS College - Our Vision Statement"
+              <img src="./assets/images/about/cbs-vision-poster.webp" alt="CBS College - Our Vision Statement"
                 loading="lazy" />
               <div class="charter-zoom-overlay">
                 <i data-lucide="zoom-in"></i>
@@ -988,7 +980,7 @@
               <h4>Institutional Motto</h4>
             </div>
             <div class="charter-open-frame" onclick="openCharterLightbox('motto')" title="Click to view full size">
-              <img src="./assets/images/about/cbs-motto-poster.jpg" alt="CBS College - Institutional Motto"
+              <img src="./assets/images/about/cbs-motto-poster.webp" alt="CBS College - Institutional Motto"
                 loading="lazy" />
               <div class="charter-zoom-overlay">
                 <i data-lucide="zoom-in"></i>
@@ -1004,7 +996,7 @@
               <h4>Our Mission</h4>
             </div>
             <div class="charter-open-frame" onclick="openCharterLightbox('mission')" title="Click to view full size">
-              <img src="./assets/images/about/cbs-mission-poster.jpg" alt="CBS College - Our Mission" loading="lazy" />
+              <img src="./assets/images/about/cbs-mission-poster.webp" alt="CBS College - Our Mission" loading="lazy" />
               <div class="charter-zoom-overlay">
                 <i data-lucide="zoom-in"></i>
                 <span>Click to View Full Screen</span>
@@ -2335,6 +2327,7 @@
   </button>
 
   <!-- Scripts -->
+  <script src="./js/lucide.min.js"></script>
   <script src="./js/data.js"></script>
   <script src="./js/app.js"></script>
   <!-- Anti-Download & Anti-Screenshot Shield -->

@@ -47,7 +47,7 @@ const CBS_DATA = {
       seats: "60 Seats / Year",
       affiliation: "Pt. B.D. Sharma UHS Rohtak",
       approval: "Pharmacy Council of India (PCI-319)",
-      image: "./assets/images/courses/course_bpharm.png",
+      image: "./assets/images/courses/course_bpharm.webp",
       summary: "Comprehensive 4-year degree preparing future formulation scientists, drug regulatory specialists, hospital clinicians, and pharma entrepreneurs with extensive laboratory exposure.",
       eligibility: "Candidate must have passed 10+2 (Senior Secondary) examination with Physics and Chemistry as compulsory subjects along with one of Mathematics or Biology, securing minimum 50% marks (45% for reserved category).",
       keyPillars: [
@@ -431,14 +431,14 @@ const CBS_DATA = {
       id: "labs",
       title: "Hi-Tech Analytical Laboratories",
       category: "Academic",
-      image: "./assets/images/pharma_lab.jpg",
+      image: "./assets/images/pharma_lab.webp",
       description: "15+ modern laboratories with dedicated analytical instruments, digital precision balances, fume extractors, and automated dissolution rigs adhering to GLP standards."
     },
     {
       id: "library",
       title: "Automated Central Digital Library",
       category: "Resource",
-      image: "./assets/images/modern_library.jpg",
+      image: "./assets/images/modern_library.webp",
       description: "Over 8,500 physical reference volumes, 35+ national and international print journals, e-library terminals with DELNET, NDL, and ScienceDirect access."
     },
     {
@@ -466,7 +466,7 @@ const CBS_DATA = {
       id: "transport",
       title: "Comprehensive Fleet Transport",
       category: "Campus",
-      image: "./assets/images/infrastructure/cbs_college_bus_fleet.jpg",
+      image: "./assets/images/infrastructure/cbs_college_bus_fleet.webp",
       description: "Dedicated GPS-tracked college bus service connecting Ballabgarh, Faridabad, Palwal, Badarpur, and South Delhi border points with certified safety escorts."
     }
   ],
@@ -475,39 +475,39 @@ const CBS_DATA = {
     {
       id: "banner-01",
       title: "CBS Group of Institutions - Official Campus Notice",
-      image: "./assets/images/banners/cbs_banner_1.png",
+      image: "./assets/images/banners/cbs_banner_1.webp",
       category: "all"
     },
     {
       id: "banner-02",
       title: "CBS College of Pharmacy & Technology - Admissions & Academic Conclave",
-      image: "./assets/images/banners/cbs_banner_new.png",
+      image: "./assets/images/banners/cbs_banner_new.webp",
       category: "all"
     },
 
     {
       id: "banner-03",
       title: "World-Class Pharmaceutical Laboratories & Campus Spotlight",
-      image: "./assets/images/banners/cbs_banner_5.png",
+      image: "./assets/images/banners/cbs_banner_5.webp",
       category: "all"
     },
 
     {
       id: "banner-05",
       title: "Career Excellence & Placements Showcase",
-      image: "./assets/images/banners/cbs_banner_3.png",
+      image: "./assets/images/banners/cbs_banner_3.webp",
       category: "all"
     },
     {
       id: "banner-06",
       title: "CBS College of Pharmacy & Technology - Admissions & Academic Conclave",
-      image: "./assets/images/banners/cbs_banner_6.png",
+      image: "./assets/images/banners/cbs_banner_6.webp",
       category: "all"
     },
     {
       id: "banner-07",
       title: "CBS College of Pharmacy & Technology - Admissions & Academic Conclave",
-      image: "./assets/images/banners/cbs_banner_7.png",
+      image: "./assets/images/banners/cbs_banner_7.webp",
       category: "all"
     }
   ],
@@ -960,7 +960,7 @@ const CBS_DATA = {
       title: "Campus Deepotsav & Diwali Mahotsav Celebration",
       date: "Festive Season",
       badgeColor: "#f59e0b",
-      image: "./assets/images/events/event_diwali.jpg",
+      image: "./assets/images/events/event_diwali.webp",
       location: "CBS Campus Central Courtyard",
       summary: "Vibrant campus Diwali celebration with traditional diya lighting, inter-departmental Rangoli competitions, traditional festive sweets, and cultural musical performances by students and faculty.",
       highlights: [

@@ -417,7 +417,7 @@ function renderHomeToppersPreview() {
 
         <div class="topper-avatar-wrap">
           <div class="topper-avatar-ring ${rMeta.rankClass}">
-            <img src="${t.image}" alt="${t.name}" class="topper-avatar-img"
+            <img src="${t.image}" alt="${t.name}" class="topper-avatar-img" loading="lazy" decoding="async"
               onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\\'topper-avatar-monogram\\'>${t.name.slice(0, 2).toUpperCase()}</div>';" />
           </div>
           <div class="topper-medal-badge ${rMeta.rankClass}" title="${rMeta.label}">
@@ -1251,15 +1251,15 @@ window.closeLightbox = closeLightbox;
 function openCharterLightbox(type) {
   const charters = {
     vision: {
-      img: './assets/images/about/cbs-vision-poster.jpg',
+      img: './assets/images/about/cbs-vision-poster.webp',
       title: 'CBS College — Our Vision'
     },
     motto: {
-      img: './assets/images/about/cbs-motto-poster.jpg',
+      img: './assets/images/about/cbs-motto-poster.webp',
       title: 'CBS College — Institutional Motto'
     },
     mission: {
-      img: './assets/images/about/cbs-mission-poster.jpg',
+      img: './assets/images/about/cbs-mission-poster.webp',
       title: 'CBS College — Our Mission'
     }
   };
@@ -1626,7 +1626,7 @@ function renderLeadershipMessages() {
       <div class="leadership-card-inner">
         <div class="leadership-media-col">
           <div class="leadership-photo-frame">
-            <img src="${m.image}" alt="${m.name}" class="leadership-photo-img" onerror="this.onerror=null;this.src='./assets/images/logo.png';" />
+            <img src="${m.image}" alt="${m.name}" class="leadership-photo-img" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='./assets/images/logo.png';" />
             <div class="leadership-role-badge" style="background:${m.tagColor || '#f59e0b'};">
               <i data-lucide="award" style="width:13px;height:13px;"></i>
               <span>${m.tag}</span>
@@ -1947,7 +1947,7 @@ function renderLatestBanners(filterCat = "all") {
     <div class="banner-slide-item pure-banner-slide" data-index="${idx}" data-id="${b.id}">
       <div class="pure-banner-img-wrap" onclick="openBannerLightbox('${b.id}')" title="Click to view full photo">
         <div class="lightbox-shield-overlay" title="Image Protected © CBS College"></div>
-        <img src="${b.image}" alt="${b.title || 'CBS College Official Banner'}" class="pure-banner-img" loading="${idx === 0 ? 'eager' : 'lazy'}" />
+        <img src="${b.image}" alt="${b.title || 'CBS College Official Banner'}" class="pure-banner-img" loading="${idx === 0 ? 'eager' : 'lazy'}" decoding="${idx === 0 ? 'sync' : 'async'}" />
       </div>
     </div>
   `).join("");
