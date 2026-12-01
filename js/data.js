@@ -871,21 +871,21 @@ const CBS_DATA = {
       name: "Priya Sharma",
       batch: "B.Pharm Batch of 2022",
       role: "Quality Assurance Specialist at Cipla Ltd",
-      quote: "The hands-on instrumentation training in HPLC and UV-Vis spectrophotometry at CBS College gave me a massive headstart during my industrial interview. The faculty is relentlessly supportive.",
+      quote: "The hands-on instrumentation training in HPLC and UV-Vis spectrophotometry at CBS College of Pharmacy & Technology gave me a massive headstart during my industrial interview. The faculty is relentlessly supportive.",
       avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80"
     },
     {
       name: "Amit Rawat",
       batch: "D.Pharm Batch of 2021",
       role: "Registered Pharmacist & Medical Store Chain Owner",
-      quote: "Getting my registered pharmacist license right after my 2-year diploma enabled me to start my own retail pharmacy enterprise in Faridabad. CBS shaped my drug law and ethics foundations perfectly.",
+      quote: "Getting my registered pharmacist license right after my 2-year diploma enabled me to start my own retail pharmacy enterprise in Faridabad. CBS College of Pharmacy & Technology shaped my drug law and ethics foundations perfectly.",
       avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80"
     },
     {
       name: "Divya Tanwar",
       batch: "B.Pharm Batch of 2023",
       role: "Clinical Data Analyst at Abbott Healthcare",
-      quote: "From mock GPAT examinations to hospital clinical rounds, CBS College provided an environment of uncompromising academic rigor. I am proud to be a CBSian!",
+      quote: "From mock GPAT examinations to hospital clinical rounds, CBS College of Pharmacy & Technology provided an environment of uncompromising academic rigor. I am proud to be a CBSian!",
       avatar: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80"
     }
   ],
@@ -927,11 +927,11 @@ const CBS_DATA = {
 
   faqs: [
     {
-      q: "What is the admission procedure for B.Pharm and D.Pharm at CBS College?",
+      q: "What is the admission procedure for B.Pharm and D.Pharm at CBS College of Pharmacy & Technology?",
       a: "Admissions are conducted through Haryana State Technical Education Society (HSTES) counseling as well as direct institutional quota on merit basis. Candidates can apply online via our Enquiry Portal or visit our Faridabad campus with their 10+2 mark sheets, transfer certificates, and category documents."
     },
     {
-      q: "Is CBS College of Pharmacy approved by the Pharmacy Council of India (PCI)?",
+      q: "Is CBS College of Pharmacy & Technology approved by the Pharmacy Council of India (PCI)?",
       a: "Yes, 100%. All our pharmaceutical programs (both B.Pharm and D.Pharm) are formally approved by the Pharmacy Council of India (PCI), New Delhi under Section 12 of the Pharmacy Act, 1948. Students are fully eligible for state pharmacist registration upon graduation."
     },
     {
@@ -940,7 +940,7 @@ const CBS_DATA = {
     },
     {
       q: "Does the college provide bus transport facilities?",
-      a: "Yes. CBS College operates a dedicated fleet of college buses covering extensive routes across Faridabad (NIT, Old Faridabad, Sector 15/16/21), Ballabgarh, Palwal, Badarpur Border, and adjoining NCR regions with GPS monitoring and safety staff."
+      a: "Yes. CBS College of Pharmacy & Technology operates a dedicated fleet of college buses covering extensive routes across Faridabad (NIT, Old Faridabad, Sector 15/16/21), Ballabgarh, Palwal, Badarpur Border, and adjoining NCR regions with GPS monitoring and safety staff."
     },
     {
       q: "Are scholarships available for meritorious and reserved category students?",
@@ -978,7 +978,7 @@ const CBS_DATA = {
       date: "Navratri Festival",
       badgeColor: "#ec4899",
       image: "./assets/images/events/event_dandiya.jpg",
-      location: "CBS College Open-Air Arena",
+      location: "CBS College of Pharmacy & Technology Open-Air Arena",
       summary: "Grand festive Dandiya Raas and Garba night featuring traditional folk music rhythms, colourful ethnic Gujarati & Rajasthani attire, prizes for best dancers, and joyful campus harmony.",
       highlights: [
         "Live Folk Beats, Dhol Tasha & Traditional Garba Circles",

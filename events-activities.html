@@ -676,7 +676,7 @@
         <span class="ticker-badge">Campus Life</span>
         <div class="ticker-scroller">
           <div class="ticker-track">
-            ★ Welcome to CBS College Photo Gallery • Academic Activities, Seminars, Student Projects & Cultural
+            ★ Welcome to CBS College of Pharmacy &amp; Technology Photo Gallery • Academic Activities, Seminars, Student Projects &amp; Cultural
             Festivals • Admissions Open 2027-28 • Helpline: +91 9910685202
           </div>
         </div>
@@ -796,25 +796,10 @@
       <h1 class="gallery-hero-title">
         Campus <span>Activities & Events</span>
       </h1>
-      <p class="gallery-hero-subtitle">
+      <p class="gallery-hero-subtitle" style="margin-bottom:0;">
         Explore our visual showcase capturing high-impact academic activities, national seminars, research
         presentations, festive Diwali celebrations, Dandiya nights, and annual student festivals.
       </p>
-
-      <div class="gallery-quick-nav">
-        <a href="#activities" class="gallery-quick-btn active" onclick="setQuickNavActive(this)">
-          <i data-lucide="microscope" style="width:16px;height:16px;"></i>
-          <span>Activities (7 Photos)</span>
-        </a>
-        <a href="#events" class="gallery-quick-btn" onclick="setQuickNavActive(this); selectEventAlbum('diwali', false);">
-          <i data-lucide="sparkles" style="width:16px;height:16px;"></i>
-          <span>Diwali Utsav (4 Photos)</span>
-        </a>
-        <a href="#events" class="gallery-quick-btn" onclick="setQuickNavActive(this); selectEventAlbum('dandiya', false);">
-          <i data-lucide="party-popper" style="width:16px;height:16px;"></i>
-          <span>Dandiya Night (6 Photos)</span>
-        </a>
-      </div>
     </div>
   </section>
 
@@ -1050,9 +1035,9 @@
         <div class="footer-brand">
           <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;">
             <div class="brand-logo-container" style="width:68px;height:68px;">
-              <img src="./assets/images/logo.png" alt="CBS College Logo" class="brand-crest-img" />
+              <img src="./assets/images/logo.png" alt="CBS College of Pharmacy &amp; Technology Logo" class="brand-crest-img" />
             </div>
-            <h3 style="margin-bottom:0;">CBS College of Pharmacy</h3>
+            <h3 style="margin-bottom:0;">CBS College of Pharmacy &amp; Technology</h3>
           </div>
           <p>
             Governed by Bhopal Singh Jankalyan Shiksha Samiti. Dedicated to nurturing the highest caliber of
@@ -1378,12 +1363,6 @@
     let activeLightboxList = galleryAlbums.activities;
     let currentLightboxIndex = 0;
 
-    function setQuickNavActive(btnEl) {
-      document.querySelectorAll(".gallery-quick-nav .gallery-quick-btn").forEach(b => b.classList.remove("active"));
-      if (btnEl) btnEl.classList.add("active");
-    }
-    window.setQuickNavActive = setQuickNavActive;
-
     function selectEventAlbum(albumKey, scrollToBar = false) {
       const items = galleryAlbums[albumKey];
       const meta = eventAlbumMeta[albumKey];
@@ -1514,7 +1493,7 @@
     // Career Gmail Launcher
     function openCareerGmail(e) {
       const collegeEmail = "cbscollege2014@gmail.com";
-      const subject = encodeURIComponent("Career Application / Faculty Recruitment - CBS College of Pharmacy");
+      const subject = encodeURIComponent("Career Application / Faculty Recruitment - CBS College of Pharmacy & Technology");
       const body = encodeURIComponent("Respected Hiring Team / Principal Sir,\n\nI am writing to express my interest in career and faculty/administrative positions at CBS College of Pharmacy & Technology, Faridabad.\n\nPlease find my resume and details attached for your review.\n\nFull Name:\nContact Number:\nQualification:\nSpecialization / Post Applied For:\n\nThank you,\n");
       const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
       if (isMobile) {

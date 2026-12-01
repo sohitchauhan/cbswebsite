@@ -1252,15 +1252,15 @@ function openCharterLightbox(type) {
   const charters = {
     vision: {
       img: './assets/images/about/cbs-vision-poster.webp',
-      title: 'CBS College — Our Vision'
+      title: 'CBS College of Pharmacy & Technology — Our Vision'
     },
     motto: {
       img: './assets/images/about/cbs-motto-poster.webp',
-      title: 'CBS College — Institutional Motto'
+      title: 'CBS College of Pharmacy & Technology — Institutional Motto'
     },
     mission: {
       img: './assets/images/about/cbs-mission-poster.webp',
-      title: 'CBS College — Our Mission'
+      title: 'CBS College of Pharmacy & Technology — Our Mission'
     }
   };
   const c = charters[type];
@@ -2394,7 +2394,7 @@ window.openSocialMedia = openSocialMedia;
    ========================================================================== */
 function openCareerGmail(e) {
   const collegeEmail = "cbscollege2014@gmail.com";
-  const subject = encodeURIComponent("Career Application / Faculty Recruitment - CBS College of Pharmacy");
+  const subject = encodeURIComponent("Career Application / Faculty Recruitment - CBS College of Pharmacy & Technology");
   const body = encodeURIComponent("Respected Hiring Team / Principal Sir,\n\nI am writing to express my interest in career and faculty/administrative positions at CBS College of Pharmacy & Technology, Faridabad.\n\nPlease find my resume and details attached for your review.\n\nFull Name:\nContact Number:\nQualification:\nSpecialization / Post Applied For:\n\nThank you,\n");
 
   const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
