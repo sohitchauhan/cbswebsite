@@ -168,10 +168,12 @@
     .gallery-quick-nav {
       display: inline-flex;
       align-items: center;
-      gap: 0.85rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
       background: rgba(255, 255, 255, 0.05);
       padding: 0.5rem 0.65rem;
-      border-radius: 9999px;
+      border-radius: 1.5rem;
       border: 1px solid rgba(255, 255, 255, 0.12);
       backdrop-filter: blur(8px);
     }
@@ -241,6 +243,153 @@
       font-size: 0.82rem;
       font-weight: 700;
       border: 1px solid var(--slate-300);
+    }
+
+    /* Event Album Selector Cards (Diwali vs Dandiya Separation) */
+    .event-album-selector {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .event-album-card {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      padding: 1rem 1.25rem;
+      border-radius: 1.15rem;
+      background: #ffffff;
+      border: 2px solid var(--slate-200);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .event-album-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--cbs-gold-400);
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.1);
+    }
+
+    .event-album-card.active {
+      background: linear-gradient(135deg, #0b1120 0%, #16223d 100%);
+      border-color: var(--cbs-gold-500);
+      box-shadow: 0 14px 32px rgba(11, 17, 32, 0.22), 0 0 0 3px rgba(245, 158, 11, 0.2);
+    }
+
+    .event-album-thumb {
+      width: 82px;
+      height: 82px;
+      border-radius: 0.85rem;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #0f172a;
+      border: 2px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .event-album-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .event-album-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .event-album-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--cbs-gold-600);
+      margin-bottom: 0.25rem;
+    }
+
+    .event-album-card.active .event-album-kicker {
+      color: var(--cbs-gold-400);
+    }
+
+    .event-album-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--cbs-primary-950);
+      margin: 0 0 0.25rem 0;
+      line-height: 1.25;
+    }
+
+    .event-album-card.active .event-album-title {
+      color: #ffffff;
+    }
+
+    .event-album-meta {
+      font-size: 0.82rem;
+      color: var(--slate-600);
+      margin: 0 0 0.55rem 0;
+      line-height: 1.4;
+    }
+
+    .event-album-card.active .event-album-meta {
+      color: var(--slate-300);
+    }
+
+    .event-album-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 9999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--slate-100);
+      color: var(--slate-700);
+      border: 1px solid var(--slate-300);
+      transition: all 0.25s ease;
+    }
+
+    .event-album-card.active .event-album-status {
+      background: linear-gradient(135deg, var(--cbs-gold-500) 0%, #d97706 100%);
+      color: var(--cbs-primary-950);
+      border-color: transparent;
+    }
+
+    .event-active-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 0.85rem 1.2rem;
+      margin-bottom: 1.5rem;
+      border-radius: 0.9rem;
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .event-active-bar-title {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--cbs-primary-950);
+    }
+
+    .event-active-bar-hint {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--slate-500);
     }
 
     /* Pure Photos Grid (Only Photos, No Text Clutter) */
@@ -653,13 +802,17 @@
       </p>
 
       <div class="gallery-quick-nav">
-        <a href="#activities" class="gallery-quick-btn active">
+        <a href="#activities" class="gallery-quick-btn active" onclick="setQuickNavActive(this)">
           <i data-lucide="microscope" style="width:16px;height:16px;"></i>
           <span>Activities (7 Photos)</span>
         </a>
-        <a href="#events" class="gallery-quick-btn">
+        <a href="#events" class="gallery-quick-btn" onclick="setQuickNavActive(this); selectEventAlbum('diwali', false);">
+          <i data-lucide="sparkles" style="width:16px;height:16px;"></i>
+          <span>Diwali Utsav (4 Photos)</span>
+        </a>
+        <a href="#events" class="gallery-quick-btn" onclick="setQuickNavActive(this); selectEventAlbum('dandiya', false);">
           <i data-lucide="party-popper" style="width:16px;height:16px;"></i>
-          <span>Events (10 Photos)</span>
+          <span>Dandiya Night (6 Photos)</span>
         </a>
       </div>
     </div>
@@ -691,8 +844,8 @@
       <div class="pure-photos-grid" id="activities-photos-container">
 
         <!-- Activity Photo 1 -->
-        <div class="pure-photo-card" onclick="openGalleryLightbox(0)">
-          <img src="./assets/images/gallery/activities/activity_1.jpg" alt="College Activity Photo 1" loading="lazy" />
+        <div class="pure-photo-card" onclick="openSectionLightbox('activities', 0)">
+          <img src="./assets/images/gallery/activities/activity_1.webp" alt="College Activity Photo 1" loading="lazy" />
           <div class="pure-photo-overlay">
             <div class="photo-zoom-icon">
               <i data-lucide="zoom-in" style="width:24px;height:24px;"></i>
@@ -702,8 +855,8 @@
         </div>
 
         <!-- Activity Photo 2 -->
-        <div class="pure-photo-card" onclick="openGalleryLightbox(1)">
-          <img src="./assets/images/gallery/activities/activity_2.jpg" alt="College Activity Photo 2" loading="lazy" />
+        <div class="pure-photo-card" onclick="openSectionLightbox('activities', 1)">
+          <img src="./assets/images/gallery/activities/activity_2.webp" alt="College Activity Photo 2" loading="lazy" />
           <div class="pure-photo-overlay">
             <div class="photo-zoom-icon">
               <i data-lucide="zoom-in" style="width:24px;height:24px;"></i>
@@ -713,8 +866,8 @@
         </div>
 
         <!-- Activity Photo 3 -->
-        <div class="pure-photo-card" onclick="openGalleryLightbox(2)">
-          <img src="./assets/images/gallery/activities/activity_3.jpg" alt="College Activity Photo 3" loading="lazy" />
+        <div class="pure-photo-card" onclick="openSectionLightbox('activities', 2)">
+          <img src="./assets/images/gallery/activities/activity_3.webp" alt="College Activity Photo 3" loading="lazy" />
           <div class="pure-photo-overlay">
             <div class="photo-zoom-icon">
               <i data-lucide="zoom-in" style="width:24px;height:24px;"></i>
@@ -724,7 +877,7 @@
         </div>
 
         <!-- Activity Photo 4 -->
-        <div class="pure-photo-card" onclick="openGalleryLightbox(3)">
+        <div class="pure-photo-card" onclick="openSectionLightbox('activities', 3)">
           <img src="./assets/images/gallery/activities/activity_4.webp" alt="College Activity Photo 4" loading="lazy" />
           <div class="pure-photo-overlay">
             <div class="photo-zoom-icon">
@@ -735,8 +888,8 @@
         </div>
 
         <!-- Activity Photo 5 -->
-        <div class="pure-photo-card" onclick="openGalleryLightbox(4)">
-          <img src="./assets/images/gallery/activities/activity_5.jpg" alt="College Activity Photo 5" loading="lazy" />
+        <div class="pure-photo-card" onclick="openSectionLightbox('activities', 4)">
+          <img src="./assets/images/gallery/activities/activity_5.webp" alt="College Activity Photo 5" loading="lazy" />
           <div class="pure-photo-overlay">
             <div class="photo-zoom-icon">
               <i data-lucide="zoom-in" style="width:24px;height:24px;"></i>
@@ -746,8 +899,8 @@
         </div>
 
         <!-- Activity Photo 6 -->
-        <div class="pure-photo-card" onclick="openGalleryLightbox(5)">
-          <img src="./assets/images/gallery/activities/activity_6.jpg" alt="College Activity Photo 6" loading="lazy" />
+        <div class="pure-photo-card" onclick="openSectionLightbox('activities', 5)">
+          <img src="./assets/images/gallery/activities/activity_6.webp" alt="College Activity Photo 6" loading="lazy" />
           <div class="pure-photo-overlay">
             <div class="photo-zoom-icon">
               <i data-lucide="zoom-in" style="width:24px;height:24px;"></i>
@@ -757,8 +910,8 @@
         </div>
 
         <!-- Activity Photo 7 -->
-        <div class="pure-photo-card" onclick="openGalleryLightbox(6)">
-          <img src="./assets/images/gallery/activities/activity_7.jpg" alt="College Activity Photo 7" loading="lazy" />
+        <div class="pure-photo-card" onclick="openSectionLightbox('activities', 6)">
+          <img src="./assets/images/gallery/activities/activity_7.webp" alt="College Activity Photo 7" loading="lazy" />
           <div class="pure-photo-overlay">
             <div class="photo-zoom-icon">
               <i data-lucide="zoom-in" style="width:24px;height:24px;"></i>
@@ -772,7 +925,7 @@
   </section>
 
   <!-- ==========================================================================
-       5. SECOND SECTION: Events (Only Photos, Click to View Full)
+       5. SECOND SECTION: Events (Separated by Event: Diwali vs Dandiya)
        ========================================================================== -->
   <section class="section-padding" id="events" style="background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);">
     <div class="container">
@@ -780,182 +933,72 @@
         <div>
           <div class="section-tag" style="margin-bottom:0.4rem;">
             <i data-lucide="party-popper"></i>
-            <span>Festivals & Celebrations</span>
+            <span>Festivals & Celebrations • Separate Event Albums</span>
           </div>
           <h2>
             <i data-lucide="sparkles"></i>
             <span>Events</span>
           </h2>
         </div>
-        <div class="gallery-count-pill">
+        <div class="gallery-count-pill" id="events-active-count-pill">
           <i data-lucide="images" style="width:14px;height:14px;color:var(--cbs-gold-600);"></i>
-          <span>10 Event Photos • Click Any to View Full Size</span>
+          <span>Diwali Celebration (4 Photos) • Click Event Card to Switch</span>
         </div>
       </div>
 
-      <!-- Pure Photos Grid: Events (Strict Order: Diwali Poster -> Diwali Pics -> Dandiya Poster -> Dandiya Pics) -->
+      <!-- Separate Event Album Cards: Click Diwali for Diwali Pics, Click Dandiya for Dandiya Pics -->
+      <div class="event-album-selector" role="tablist" aria-label="Select Campus Event Album">
+        <button type="button" class="event-album-card active" id="album-btn-diwali" role="tab" aria-selected="true"
+          onclick="selectEventAlbum('diwali')">
+          <div class="event-album-thumb">
+            <img src="./assets/images/gallery/events/diwali_poster.webp" alt="Diwali Utsav Celebration" />
+          </div>
+          <div class="event-album-info">
+            <div class="event-album-kicker">
+              <i data-lucide="sparkles" style="width:13px;height:13px;"></i>
+              <span>Festival Event Album</span>
+            </div>
+            <h3 class="event-album-title">Diwali Utsav Celebration</h3>
+            <p class="event-album-meta">4 Photos • Official Poster, Rangoli &amp; Campus Celebrations</p>
+            <span class="event-album-status" id="album-status-diwali">
+              <i data-lucide="check-circle-2" style="width:13px;height:13px;"></i>
+              <span>Viewing Diwali Photos</span>
+            </span>
+          </div>
+        </button>
+
+        <button type="button" class="event-album-card" id="album-btn-dandiya" role="tab" aria-selected="false"
+          onclick="selectEventAlbum('dandiya')">
+          <div class="event-album-thumb">
+            <img src="./assets/images/gallery/events/dandiya_poster.jpg" alt="Navratri Dandiya Celebration" />
+          </div>
+          <div class="event-album-info">
+            <div class="event-album-kicker">
+              <i data-lucide="party-popper" style="width:13px;height:13px;"></i>
+              <span>Cultural Event Album</span>
+            </div>
+            <h3 class="event-album-title">Navratri Dandiya Celebration</h3>
+            <p class="event-album-meta">6 Photos • Official Poster, Traditional Garba &amp; Auditorium</p>
+            <span class="event-album-status" id="album-status-dandiya">
+              <i data-lucide="folder-open" style="width:13px;height:13px;"></i>
+              <span>Click to Open Dandiya Photos</span>
+            </span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Active Event Sub-Header Bar -->
+      <div class="event-active-bar" id="event-active-bar">
+        <div class="event-active-bar-title" id="event-active-bar-title">
+          <i data-lucide="sparkles" style="width:18px;height:18px;color:var(--cbs-gold-500);"></i>
+          <span>Diwali Utsav Celebration — 4 Photos</span>
+        </div>
+        <span class="event-active-bar-hint">Click any photo to view full screen</span>
+      </div>
+
+      <!-- Filtered Pure Photos Grid: Renders ONLY the selected Event's photos -->
       <div class="pure-photos-grid" id="events-photos-container">
-
-        <!-- 1. Diwali Poster -->
-        <div class="pure-photo-card is-contain" onclick="openGalleryLightbox(7)">
-          <span class="photo-tag-pill gold">
-            <i data-lucide="tag" style="width:11px;height:11px;"></i>
-            <span>Diwali Poster</span>
-          </span>
-          <img src="./assets/images/gallery/events/diwali_poster.jpg" alt="CBS College Diwali Utsav Official Poster"
-            loading="lazy" />
-          <div class="pure-photo-overlay">
-            <div class="photo-zoom-icon">
-              <i data-lucide="zoom-in" style="width:24px;height:24px;"></i>
-            </div>
-            <span class="photo-zoom-text">Click to View Full Poster</span>
-          </div>
-        </div>
-
-        <!-- 2. Diwali Pic 1: Rangoli & Group Photo -->
-        <div class="pure-photo-card" onclick="openGalleryLightbox(8)">
-          <span class="photo-tag-pill">
-            <i data-lucide="sparkles" style="width:11px;height:11px;color:var(--cbs-gold-400);"></i>
-            <span>Diwali Celebration</span>
-          </span>
-          <img src="./assets/images/gallery/events/diwali_pic_1.jpg"
-            alt="CBS College Diwali Rangoli & Group Celebration" loading="lazy" />
-          <div class="pure-photo-overlay">
-            <div class="photo-zoom-icon">
-              <i data-lucide="zoom-in" style="width:24px;height:24px;"></i>
-            </div>
-            <span class="photo-zoom-text">Click to View Full Photo</span>
-          </div>
-        </div>
-
-        <!-- 3. Diwali Pic 2: Students & Faculty Group -->
-        <div class="pure-photo-card" onclick="openGalleryLightbox(9)">
-          <span class="photo-tag-pill">
-            <i data-lucide="sparkles" style="width:11px;height:11px;color:var(--cbs-gold-400);"></i>
-            <span>Diwali Celebration</span>
-          </span>
-          <img src="./assets/images/gallery/events/diwali_pic_2.jpg" alt="CBS College Diwali Campus Group Photo"
-            loading="lazy" />
-          <div class="pure-photo-overlay">
-            <div class="photo-zoom-icon">
-              <i data-lucide="zoom-in" style="width:24px;height:24px;"></i>
-            </div>
-            <span class="photo-zoom-text">Click to View Full Photo</span>
-          </div>
-        </div>
-
-        <!-- 4. Diwali Pic 3: Festive Celebration Moments -->
-        <div class="pure-photo-card" onclick="openGalleryLightbox(10)">
-          <span class="photo-tag-pill">
-            <i data-lucide="sparkles" style="width:11px;height:11px;color:var(--cbs-gold-400);"></i>
-            <span>Diwali Celebration</span>
-          </span>
-          <img src="./assets/images/gallery/events/diwali_pic_3.jpg" alt="CBS College Diwali Festive Moments"
-            loading="lazy" />
-          <div class="pure-photo-overlay">
-            <div class="photo-zoom-icon">
-              <i data-lucide="zoom-in" style="width:24px;height:24px;"></i>
-            </div>
-            <span class="photo-zoom-text">Click to View Full Photo</span>
-          </div>
-        </div>
-
-        <!-- 5. Dandiya Poster -->
-        <div class="pure-photo-card is-contain" onclick="openGalleryLightbox(11)">
-          <span class="photo-tag-pill gold">
-            <i data-lucide="tag" style="width:11px;height:11px;"></i>
-            <span>Dandiya Poster</span>
-          </span>
-          <img src="./assets/images/gallery/events/dandiya_poster.jpg"
-            alt="CBS College Dandiya Celebration 2026 Official Poster" loading="lazy" />
-          <div class="pure-photo-overlay">
-            <div class="photo-zoom-icon">
-              <i data-lucide="zoom-in" style="width:24px;height:24px;"></i>
-            </div>
-            <span class="photo-zoom-text">Click to View Full Poster</span>
-          </div>
-        </div>
-
-        <!-- 6. Dandiya Pic 1: Principal Address -->
-        <div class="pure-photo-card is-contain" onclick="openGalleryLightbox(12)">
-          <span class="photo-tag-pill">
-            <i data-lucide="party-popper" style="width:11px;height:11px;color:var(--cbs-gold-400);"></i>
-            <span>Dandiya Celebration</span>
-          </span>
-          <img src="./assets/images/gallery/events/dandiya_pic_1.jpg"
-            alt="CBS College Dandiya Night - Principal Address" loading="lazy" />
-          <div class="pure-photo-overlay">
-            <div class="photo-zoom-icon">
-              <i data-lucide="zoom-in" style="width:24px;height:24px;"></i>
-            </div>
-            <span class="photo-zoom-text">Click to View Full Photo</span>
-          </div>
-        </div>
-
-        <!-- 7. Dandiya Pic 2: Faculty Traditional Frame -->
-        <div class="pure-photo-card is-contain" onclick="openGalleryLightbox(13)">
-          <span class="photo-tag-pill">
-            <i data-lucide="party-popper" style="width:11px;height:11px;color:var(--cbs-gold-400);"></i>
-            <span>Dandiya Celebration</span>
-          </span>
-          <img src="./assets/images/gallery/events/dandiya_pic_2.jpg"
-            alt="CBS College Dandiya Night - Faculty Celebration Frame" loading="lazy" />
-          <div class="pure-photo-overlay">
-            <div class="photo-zoom-icon">
-              <i data-lucide="zoom-in" style="width:24px;height:24px;"></i>
-            </div>
-            <span class="photo-zoom-text">Click to View Full Photo</span>
-          </div>
-        </div>
-
-        <!-- 8. Dandiya Pic 3: Student & Faculty Memory Frame -->
-        <div class="pure-photo-card is-contain" onclick="openGalleryLightbox(14)">
-          <span class="photo-tag-pill">
-            <i data-lucide="party-popper" style="width:11px;height:11px;color:var(--cbs-gold-400);"></i>
-            <span>Dandiya Celebration</span>
-          </span>
-          <img src="./assets/images/gallery/events/dandiya_pic_3.jpg"
-            alt="CBS College Dandiya Night - Grand Celebration Frame" loading="lazy" />
-          <div class="pure-photo-overlay">
-            <div class="photo-zoom-icon">
-              <i data-lucide="zoom-in" style="width:24px;height:24px;"></i>
-            </div>
-            <span class="photo-zoom-text">Click to View Full Photo</span>
-          </div>
-        </div>
-
-        <!-- 9. Dandiya Pic 4: Full Hall Auditorium Wide Photo -->
-        <div class="pure-photo-card" onclick="openGalleryLightbox(15)">
-          <span class="photo-tag-pill">
-            <i data-lucide="party-popper" style="width:11px;height:11px;color:var(--cbs-gold-400);"></i>
-            <span>Dandiya Celebration</span>
-          </span>
-          <img src="./assets/images/gallery/events/dandiya_pic_4.jpg"
-            alt="CBS College Dandiya Celebration - Grand Gathering" loading="lazy" />
-          <div class="pure-photo-overlay">
-            <div class="photo-zoom-icon">
-              <i data-lucide="zoom-in" style="width:24px;height:24px;"></i>
-            </div>
-            <span class="photo-zoom-text">Click to View Full Photo</span>
-          </div>
-        </div>
-
-        <!-- 10. Dandiya Pic 5: Faculty Group Photo -->
-        <div class="pure-photo-card" onclick="openGalleryLightbox(16)">
-          <span class="photo-tag-pill">
-            <i data-lucide="party-popper" style="width:11px;height:11px;color:var(--cbs-gold-400);"></i>
-            <span>Dandiya Celebration</span>
-          </span>
-          <img src="./assets/images/gallery/events/dandiya_pic_5.jpg"
-            alt="CBS College Dandiya Celebration - Faculty & Dignitaries" loading="lazy" />
-          <div class="pure-photo-overlay">
-            <div class="photo-zoom-icon">
-              <i data-lucide="zoom-in" style="width:24px;height:24px;"></i>
-            </div>
-            <span class="photo-zoom-text">Click to View Full Photo</span>
-          </div>
-        </div>
-
+        <!-- Populated dynamically by selectEventAlbum() -->
       </div>
     </div>
   </section>
@@ -1211,42 +1254,213 @@
   <!-- Lucide Script -->
   <script src="./js/lucide.min.js"></script>
   <script>
-    // All photo URLs indexed for lightbox navigation (Activities + Events in exact order: Diwali Poster -> Diwali Pics -> Dandiya Poster -> Dandiya Pics)
-    const allGalleryImages = [
-      // 0-6: Activities (7 Photos)
-      { src: "./assets/images/gallery/activities/activity_1.jpg", caption: "Campus Academic Activity • Practical Learning" },
-      { src: "./assets/images/gallery/activities/activity_2.jpg", caption: "Student Laboratory Research & Experimentation" },
-      { src: "./assets/images/gallery/activities/activity_3.jpg", caption: "Interactive Academic Workshop & Practical Training" },
-      { src: "./assets/images/gallery/activities/activity_4.webp", caption: "Academic Seminar & Departmental Lecture" },
-      { src: "./assets/images/gallery/activities/activity_5.jpg", caption: "Hands-on Pharmaceutical Practice & Analysis" },
-      { src: "./assets/images/gallery/activities/activity_6.jpg", caption: "Campus Demonstration & Skill Development" },
-      { src: "./assets/images/gallery/activities/activity_7.jpg", caption: "Classroom & Laboratory Learning Environment" },
-      // 7-16: Events (Exact sequence: Diwali Poster -> Diwali Pics -> Dandiya Poster -> Dandiya Pics)
-      // 1. Diwali Poster
-      { src: "./assets/images/gallery/events/diwali_poster.jpg", caption: "CBS Diwali Utsav 2026 • Official Celebration Poster" },
-      // 2. Diwali Pics
-      { src: "./assets/images/gallery/events/diwali_pic_1.jpg", caption: "Diwali Utsav • Students & Faculty Rangoli Celebration" },
-      { src: "./assets/images/gallery/events/diwali_pic_2.jpg", caption: "Diwali Utsav • Campus Festive Group Photo" },
-      { src: "./assets/images/gallery/events/diwali_pic_3.jpg", caption: "Diwali Utsav • Faculty & Students Celebration Moments" },
-      // 3. Dandiya Poster
-      { src: "./assets/images/gallery/events/dandiya_poster.jpg", caption: "CBS Dandiya Celebration 2026 • Official Event Poster" },
-      // 4. Dandiya Pics
-      { src: "./assets/images/gallery/events/dandiya_pic_1.jpg", caption: "Dandiya Celebration • Chairman Mr. Amit Bainsla" },
-      { src: "./assets/images/gallery/events/dandiya_pic_2.jpg", caption: "Dandiya Celebration • Faculty Traditional Ethnic Celebration" },
-      { src: "./assets/images/gallery/events/dandiya_pic_3.jpg", caption: "Dandiya Celebration • Grand Campus Student Celebration" },
-      { src: "./assets/images/gallery/events/dandiya_pic_4.jpg", caption: "Dandiya Celebration • Full Auditorium Grand Gathering" },
-      { src: "./assets/images/gallery/events/dandiya_pic_5.jpg", caption: "Dandiya Celebration • Faculty & Dignitaries Group Photo" }
-    ];
+    // Separate Gallery Albums: Activities, Diwali Celebration, and Dandiya Celebration
+    const galleryAlbums = {
+      activities: [
+        { src: "./assets/images/gallery/activities/activity_1.webp", caption: "Campus Academic Activity • Practical Learning" },
+        { src: "./assets/images/gallery/activities/activity_2.webp", caption: "Student Laboratory Research & Experimentation" },
+        { src: "./assets/images/gallery/activities/activity_3.webp", caption: "Interactive Academic Workshop & Practical Training" },
+        { src: "./assets/images/gallery/activities/activity_4.webp", caption: "Academic Seminar & Departmental Lecture" },
+        { src: "./assets/images/gallery/activities/activity_5.webp", caption: "Hands-on Pharmaceutical Practice & Analysis" },
+        { src: "./assets/images/gallery/activities/activity_6.webp", caption: "Campus Demonstration & Skill Development" },
+        { src: "./assets/images/gallery/activities/activity_7.webp", caption: "Classroom & Laboratory Learning Environment" }
+      ],
+      diwali: [
+        {
+          src: "./assets/images/gallery/events/diwali_poster.webp",
+          caption: "CBS Diwali Utsav 2026 • Official Celebration Poster",
+          tag: "Diwali Poster",
+          tagGold: true,
+          tagIcon: "tag",
+          isContain: true,
+          hoverText: "Click to View Full Poster"
+        },
+        {
+          src: "./assets/images/gallery/events/diwali_pic_1.webp",
+          caption: "Diwali Utsav • Students & Faculty Rangoli Celebration",
+          tag: "Diwali Celebration",
+          tagGold: false,
+          tagIcon: "sparkles",
+          isContain: false,
+          hoverText: "Click to View Full Photo"
+        },
+        {
+          src: "./assets/images/gallery/events/diwali_pic_2.webp",
+          caption: "Diwali Utsav • Campus Festive Group Photo",
+          tag: "Diwali Celebration",
+          tagGold: false,
+          tagIcon: "sparkles",
+          isContain: false,
+          hoverText: "Click to View Full Photo"
+        },
+        {
+          src: "./assets/images/gallery/events/diwali_pic_3.webp",
+          caption: "Diwali Utsav • Faculty & Students Celebration Moments",
+          tag: "Diwali Celebration",
+          tagGold: false,
+          tagIcon: "sparkles",
+          isContain: false,
+          hoverText: "Click to View Full Photo"
+        }
+      ],
+      dandiya: [
+        {
+          src: "./assets/images/gallery/events/dandiya_poster.jpg",
+          caption: "CBS Dandiya Celebration 2026 • Official Event Poster",
+          tag: "Dandiya Poster",
+          tagGold: true,
+          tagIcon: "tag",
+          isContain: true,
+          hoverText: "Click to View Full Poster"
+        },
+        {
+          src: "./assets/images/gallery/events/dandiya_pic_1.jpg",
+          caption: "Dandiya Celebration • Chairman Mr. Amit Bainsla",
+          tag: "Dandiya Celebration",
+          tagGold: false,
+          tagIcon: "party-popper",
+          isContain: true,
+          hoverText: "Click to View Full Photo"
+        },
+        {
+          src: "./assets/images/gallery/events/dandiya_pic_2.jpg",
+          caption: "Dandiya Celebration • Faculty Traditional Ethnic Celebration",
+          tag: "Dandiya Celebration",
+          tagGold: false,
+          tagIcon: "party-popper",
+          isContain: true,
+          hoverText: "Click to View Full Photo"
+        },
+        {
+          src: "./assets/images/gallery/events/dandiya_pic_3.jpg",
+          caption: "Dandiya Celebration • Grand Campus Student Celebration",
+          tag: "Dandiya Celebration",
+          tagGold: false,
+          tagIcon: "party-popper",
+          isContain: true,
+          hoverText: "Click to View Full Photo"
+        },
+        {
+          src: "./assets/images/gallery/events/dandiya_pic_4.webp",
+          caption: "Dandiya Celebration • Full Auditorium Grand Gathering",
+          tag: "Dandiya Celebration",
+          tagGold: false,
+          tagIcon: "party-popper",
+          isContain: false,
+          hoverText: "Click to View Full Photo"
+        },
+        {
+          src: "./assets/images/gallery/events/dandiya_pic_5.webp",
+          caption: "Dandiya Celebration • Faculty & Dignitaries Group Photo",
+          tag: "Dandiya Celebration",
+          tagGold: false,
+          tagIcon: "party-popper",
+          isContain: false,
+          hoverText: "Click to View Full Photo"
+        }
+      ]
+    };
 
+    const eventAlbumMeta = {
+      diwali: {
+        title: "Diwali Utsav Celebration",
+        icon: "sparkles",
+        count: 4
+      },
+      dandiya: {
+        title: "Navratri Dandiya Celebration",
+        icon: "party-popper",
+        count: 6
+      }
+    };
+
+    let activeEventAlbum = "diwali";
+    let activeLightboxList = galleryAlbums.activities;
     let currentLightboxIndex = 0;
 
-    function openGalleryLightbox(index) {
-      currentLightboxIndex = index;
+    function setQuickNavActive(btnEl) {
+      document.querySelectorAll(".gallery-quick-nav .gallery-quick-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+    }
+    window.setQuickNavActive = setQuickNavActive;
+
+    function selectEventAlbum(albumKey, scrollToBar = false) {
+      const items = galleryAlbums[albumKey];
+      const meta = eventAlbumMeta[albumKey];
+      const container = document.getElementById("events-photos-container");
+      if (!items || !meta || !container) return;
+
+      activeEventAlbum = albumKey;
+
+      // Update album cards active state & labels
+      ["diwali", "dandiya"].forEach(key => {
+        const card = document.getElementById(`album-btn-${key}`);
+        const statusEl = document.getElementById(`album-status-${key}`);
+        const isCurrent = key === albumKey;
+        if (card) {
+          card.classList.toggle("active", isCurrent);
+          card.setAttribute("aria-selected", isCurrent ? "true" : "false");
+        }
+        if (statusEl) {
+          const labelName = key === "diwali" ? "Diwali" : "Dandiya";
+          statusEl.innerHTML = isCurrent
+            ? `<i data-lucide="check-circle-2" style="width:13px;height:13px;"></i><span>Viewing ${labelName} Photos</span>`
+            : `<i data-lucide="folder-open" style="width:13px;height:13px;"></i><span>Click to Open ${labelName} Photos</span>`;
+        }
+      });
+
+      // Update header count pill & active bar title
+      const countPill = document.getElementById("events-active-count-pill");
+      if (countPill) {
+        countPill.innerHTML = `
+          <i data-lucide="images" style="width:14px;height:14px;color:var(--cbs-gold-600);"></i>
+          <span>${meta.title} (${meta.count} Photos) • Click Event Card to Switch</span>
+        `;
+      }
+
+      const barTitle = document.getElementById("event-active-bar-title");
+      if (barTitle) {
+        barTitle.innerHTML = `
+          <i data-lucide="${meta.icon}" style="width:18px;height:18px;color:var(--cbs-gold-500);"></i>
+          <span>${meta.title} — ${meta.count} Photos</span>
+        `;
+      }
+
+      // Render ONLY the selected event's photos
+      container.innerHTML = items.map((item, idx) => `
+        <div class="pure-photo-card${item.isContain ? ' is-contain' : ''}" onclick="openSectionLightbox('${albumKey}', ${idx})">
+          <span class="photo-tag-pill${item.tagGold ? ' gold' : ''}">
+            <i data-lucide="${item.tagIcon}" style="width:11px;height:11px;${item.tagGold ? '' : 'color:var(--cbs-gold-400);'}"></i>
+            <span>${item.tag}</span>
+          </span>
+          <img src="${item.src}" alt="${item.caption}" loading="lazy" />
+          <div class="pure-photo-overlay">
+            <div class="photo-zoom-icon">
+              <i data-lucide="zoom-in" style="width:24px;height:24px;"></i>
+            </div>
+            <span class="photo-zoom-text">${item.hoverText || 'Click to View Full Photo'}</span>
+          </div>
+        </div>
+      `).join("");
+
+      if (scrollToBar) {
+        document.getElementById("event-active-bar")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      if (typeof lucide !== "undefined") lucide.createIcons();
+    }
+    window.selectEventAlbum = selectEventAlbum;
+
+    function openSectionLightbox(groupKey, index) {
+      const list = galleryAlbums[groupKey] || galleryAlbums.activities;
+      activeLightboxList = list;
+      currentLightboxIndex = Math.max(0, Math.min(index, list.length - 1));
       updateLightboxContent();
       const modal = document.getElementById("gallery-lightbox");
       if (modal) modal.classList.add("active");
       document.body.style.overflow = "hidden";
     }
+    window.openSectionLightbox = openSectionLightbox;
 
     function closeGalleryLightbox() {
       const modal = document.getElementById("gallery-lightbox");
@@ -1259,23 +1473,25 @@
       const counter = document.getElementById("lightbox-counter");
       const caption = document.getElementById("lightbox-caption");
 
-      const item = allGalleryImages[currentLightboxIndex];
+      const item = activeLightboxList[currentLightboxIndex];
       const src = typeof item === "string" ? item : item.src;
       const text = typeof item === "object" ? item.caption : "CBS Campus Gallery";
 
       if (img) img.src = src;
-      if (counter) counter.textContent = `Photo ${currentLightboxIndex + 1} of ${allGalleryImages.length}`;
+      if (counter) counter.textContent = `Photo ${currentLightboxIndex + 1} of ${activeLightboxList.length}`;
       if (caption) caption.textContent = text;
       if (typeof lucide !== "undefined") lucide.createIcons();
     }
 
     function nextGalleryImage() {
-      currentLightboxIndex = (currentLightboxIndex + 1) % allGalleryImages.length;
+      if (!activeLightboxList.length) return;
+      currentLightboxIndex = (currentLightboxIndex + 1) % activeLightboxList.length;
       updateLightboxContent();
     }
 
     function prevGalleryImage() {
-      currentLightboxIndex = (currentLightboxIndex - 1 + allGalleryImages.length) % allGalleryImages.length;
+      if (!activeLightboxList.length) return;
+      currentLightboxIndex = (currentLightboxIndex - 1 + activeLightboxList.length) % activeLightboxList.length;
       updateLightboxContent();
     }
 
@@ -1336,8 +1552,10 @@
       if (e.key === "Escape") closeErpModal();
     });
 
-    // Initialize Lucide icons
+    // Initialize default Event Album (Diwali) & Lucide icons
     document.addEventListener("DOMContentLoaded", () => {
+      const initialAlbum = window.location.hash === "#dandiya" ? "dandiya" : "diwali";
+      selectEventAlbum(initialAlbum, false);
       if (typeof lucide !== "undefined") {
         lucide.createIcons();
       }
