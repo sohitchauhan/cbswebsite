@@ -245,10 +245,10 @@
       border: 1px solid var(--slate-300);
     }
 
-    /* Event Album Selector Cards (Diwali vs Dandiya Separation) */
+    /* Event Album Selector Cards (World AIDS Day 2026, Diwali & Dandiya Separation) */
     .event-album-selector {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 1.25rem;
       margin-bottom: 2rem;
     }
@@ -910,7 +910,7 @@
   </section>
 
   <!-- ==========================================================================
-       5. SECOND SECTION: Events (Separated by Event: Diwali vs Dandiya)
+       5. SECOND SECTION: Events (Separated by Event Album)
        ========================================================================== -->
   <section class="section-padding" id="events" style="background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);">
     <div class="container">
@@ -918,7 +918,7 @@
         <div>
           <div class="section-tag" style="margin-bottom:0.4rem;">
             <i data-lucide="party-popper"></i>
-            <span>Festivals & Celebrations • Separate Event Albums</span>
+            <span>Social Outreach, Festivals & Celebrations • Separate Event Albums</span>
           </div>
           <h2>
             <i data-lucide="sparkles"></i>
@@ -927,13 +927,32 @@
         </div>
         <div class="gallery-count-pill" id="events-active-count-pill">
           <i data-lucide="images" style="width:14px;height:14px;color:var(--cbs-gold-600);"></i>
-          <span>Diwali Celebration (4 Photos) • Click Event Card to Switch</span>
+          <span>World AIDS Day 2026 (8 Photos) • Click Event Card to Switch</span>
         </div>
       </div>
 
-      <!-- Separate Event Album Cards: Click Diwali for Diwali Pics, Click Dandiya for Dandiya Pics -->
+      <!-- Separate Event Album Cards: World AIDS Day 2026, Diwali Utsav & Navratri Dandiya -->
       <div class="event-album-selector" role="tablist" aria-label="Select Campus Event Album">
-        <button type="button" class="event-album-card active" id="album-btn-diwali" role="tab" aria-selected="true"
+        <button type="button" class="event-album-card active" id="album-btn-aidsday" role="tab" aria-selected="true"
+          onclick="selectEventAlbum('aidsday')">
+          <div class="event-album-thumb">
+            <img src="./assets/images/gallery/events/aids_day_2026_1.webp" alt="World AIDS Day 2026 Awareness Drive" />
+          </div>
+          <div class="event-album-info">
+            <div class="event-album-kicker">
+              <i data-lucide="heart-handshake" style="width:13px;height:13px;"></i>
+              <span>1 Dec 2026 • Health Awareness</span>
+            </div>
+            <h3 class="event-album-title">World AIDS Day 2026</h3>
+            <p class="event-album-meta">8 Photos • Awareness Rally, Nukkad Natak &amp; Hospital Drive</p>
+            <span class="event-album-status" id="album-status-aidsday">
+              <i data-lucide="check-circle-2" style="width:13px;height:13px;"></i>
+              <span>Viewing AIDS Day Photos</span>
+            </span>
+          </div>
+        </button>
+
+        <button type="button" class="event-album-card" id="album-btn-diwali" role="tab" aria-selected="false"
           onclick="selectEventAlbum('diwali')">
           <div class="event-album-thumb">
             <img src="./assets/images/gallery/events/diwali_poster.webp" alt="Diwali Utsav Celebration" />
@@ -946,8 +965,8 @@
             <h3 class="event-album-title">Diwali Utsav Celebration</h3>
             <p class="event-album-meta">4 Photos • Official Poster, Rangoli &amp; Campus Celebrations</p>
             <span class="event-album-status" id="album-status-diwali">
-              <i data-lucide="check-circle-2" style="width:13px;height:13px;"></i>
-              <span>Viewing Diwali Photos</span>
+              <i data-lucide="folder-open" style="width:13px;height:13px;"></i>
+              <span>Click to Open Diwali Photos</span>
             </span>
           </div>
         </button>
@@ -975,8 +994,8 @@
       <!-- Active Event Sub-Header Bar -->
       <div class="event-active-bar" id="event-active-bar">
         <div class="event-active-bar-title" id="event-active-bar-title">
-          <i data-lucide="sparkles" style="width:18px;height:18px;color:var(--cbs-gold-500);"></i>
-          <span>Diwali Utsav Celebration — 4 Photos</span>
+          <i data-lucide="heart-handshake" style="width:18px;height:18px;color:var(--cbs-gold-500);"></i>
+          <span>World AIDS Day 2026 — 8 Photos</span>
         </div>
         <span class="event-active-bar-hint">Click any photo to view full screen</span>
       </div>
@@ -1239,7 +1258,7 @@
   <!-- Lucide Script -->
   <script src="./js/lucide.min.js"></script>
   <script>
-    // Separate Gallery Albums: Activities, Diwali Celebration, and Dandiya Celebration
+    // Separate Gallery Albums: Activities, World AIDS Day 2026, Diwali Celebration, and Dandiya Celebration
     const galleryAlbums = {
       activities: [
         { src: "./assets/images/gallery/activities/activity_1.webp", caption: "Campus Academic Activity • Practical Learning" },
@@ -1249,6 +1268,80 @@
         { src: "./assets/images/gallery/activities/activity_5.webp", caption: "Hands-on Pharmaceutical Practice & Analysis" },
         { src: "./assets/images/gallery/activities/activity_6.webp", caption: "Campus Demonstration & Skill Development" },
         { src: "./assets/images/gallery/activities/activity_7.webp", caption: "Classroom & Laboratory Learning Environment" }
+      ],
+      aidsday: [
+        {
+          src: "./assets/images/gallery/events/aids_day_2026_1.webp",
+          caption: "World AIDS Day 2026 • Campus Flag-Off with Faculty & Pharmacy Students",
+          tag: "World AIDS Day 2026",
+          tagGold: true,
+          tagIcon: "heart-handshake",
+          isContain: false,
+          hoverText: "Click to View Full Photo"
+        },
+        {
+          src: "./assets/images/gallery/events/aids_day_2026_2.webp",
+          caption: "World AIDS Day 2026 • CBS College of Pharmacy & Technology Team Assembly",
+          tag: "World AIDS Day 2026",
+          tagGold: false,
+          tagIcon: "heart-handshake",
+          isContain: false,
+          hoverText: "Click to View Full Photo"
+        },
+        {
+          src: "./assets/images/gallery/events/aids_day_2026_3.webp",
+          caption: "World AIDS Day 2026 • Public HIV Prevention Awareness Rally",
+          tag: "Awareness Rally",
+          tagGold: false,
+          tagIcon: "megaphone",
+          isContain: false,
+          hoverText: "Click to View Full Photo"
+        },
+        {
+          src: "./assets/images/gallery/events/aids_day_2026_4.webp",
+          caption: "World AIDS Day 2026 • Community Outreach March at Tigaon, Faridabad",
+          tag: "Community Outreach",
+          tagGold: false,
+          tagIcon: "users",
+          isContain: false,
+          hoverText: "Click to View Full Photo"
+        },
+        {
+          src: "./assets/images/gallery/events/aids_day_2026_5.webp",
+          caption: "World AIDS Day 2026 • Awareness Campaign at Government Hospital Tigaon",
+          tag: "Govt. Hospital Drive",
+          tagGold: false,
+          tagIcon: "hospital",
+          isContain: false,
+          hoverText: "Click to View Full Photo"
+        },
+        {
+          src: "./assets/images/gallery/events/aids_day_2026_6.webp",
+          caption: "World AIDS Day 2026 • Live Nukkad Natak (Street Play) for Patient & Public Awareness",
+          tag: "Nukkad Natak",
+          tagGold: true,
+          tagIcon: "sparkles",
+          isContain: false,
+          hoverText: "Click to View Full Photo"
+        },
+        {
+          src: "./assets/images/gallery/events/aids_day_2026_7.webp",
+          caption: "World AIDS Day 2026 • Red Ribbon Student Volunteers Squad at Hospital",
+          tag: "Student Volunteers",
+          tagGold: false,
+          tagIcon: "award",
+          isContain: false,
+          hoverText: "Click to View Full Photo"
+        },
+        {
+          src: "./assets/images/gallery/events/aids_day_2026_8.webp",
+          caption: "World AIDS Day 2026 • Faculty Mentors & Pharmacy Volunteers Group Photo",
+          tag: "World AIDS Day 2026",
+          tagGold: false,
+          tagIcon: "heart-handshake",
+          isContain: false,
+          hoverText: "Click to View Full Photo"
+        }
       ],
       diwali: [
         {
@@ -1347,19 +1440,27 @@
     };
 
     const eventAlbumMeta = {
+      aidsday: {
+        title: "World AIDS Day 2026",
+        shortLabel: "AIDS Day",
+        icon: "heart-handshake",
+        count: 8
+      },
       diwali: {
         title: "Diwali Utsav Celebration",
+        shortLabel: "Diwali",
         icon: "sparkles",
         count: 4
       },
       dandiya: {
         title: "Navratri Dandiya Celebration",
+        shortLabel: "Dandiya",
         icon: "party-popper",
         count: 6
       }
     };
 
-    let activeEventAlbum = "diwali";
+    let activeEventAlbum = "aidsday";
     let activeLightboxList = galleryAlbums.activities;
     let currentLightboxIndex = 0;
 
@@ -1372,7 +1473,7 @@
       activeEventAlbum = albumKey;
 
       // Update album cards active state & labels
-      ["diwali", "dandiya"].forEach(key => {
+      Object.keys(eventAlbumMeta).forEach(key => {
         const card = document.getElementById(`album-btn-${key}`);
         const statusEl = document.getElementById(`album-status-${key}`);
         const isCurrent = key === albumKey;
@@ -1381,7 +1482,7 @@
           card.setAttribute("aria-selected", isCurrent ? "true" : "false");
         }
         if (statusEl) {
-          const labelName = key === "diwali" ? "Diwali" : "Dandiya";
+          const labelName = eventAlbumMeta[key].shortLabel;
           statusEl.innerHTML = isCurrent
             ? `<i data-lucide="check-circle-2" style="width:13px;height:13px;"></i><span>Viewing ${labelName} Photos</span>`
             : `<i data-lucide="folder-open" style="width:13px;height:13px;"></i><span>Click to Open ${labelName} Photos</span>`;
@@ -1531,9 +1632,10 @@
       if (e.key === "Escape") closeErpModal();
     });
 
-    // Initialize default Event Album (Diwali) & Lucide icons
+    // Initialize default Event Album (World AIDS Day 2026) & Lucide icons
     document.addEventListener("DOMContentLoaded", () => {
-      const initialAlbum = window.location.hash === "#dandiya" ? "dandiya" : "diwali";
+      const hashMap = { "#diwali": "diwali", "#dandiya": "dandiya", "#aidsday": "aidsday" };
+      const initialAlbum = hashMap[window.location.hash] || "aidsday";
       selectEventAlbum(initialAlbum, false);
       if (typeof lucide !== "undefined") {
         lucide.createIcons();

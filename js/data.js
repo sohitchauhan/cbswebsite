@@ -954,6 +954,23 @@ const CBS_DATA = {
 
   eventsAndActivities: [
     {
+      id: "event-world-aids-day-2026",
+      category: "events",
+      typeLabel: "Community Health Drive",
+      title: "World AIDS Day 2026 — HIV Awareness Rally & Nukkad Natak",
+      date: "1 December 2026",
+      badgeColor: "#dc2626",
+      image: "./assets/images/gallery/events/aids_day_2026_1.webp",
+      location: "Government Hospital Tigaon & CBS College Campus, Faridabad",
+      summary: "CBS College of Pharmacy & Technology students and faculty organized a public HIV/AIDS prevention awareness rally, Red Ribbon campaign, and live Nukkad Natak (street play) at Government Hospital Tigaon, Faridabad.",
+      highlights: [
+        "Public HIV Prevention Awareness Rally & Red Ribbon Campaign",
+        "Live Nukkad Natak (Street Play) for Patients & Citizens at Govt. Hospital Tigaon",
+        "Educational Outreach on Safe Healthcare Practices & Testing Awareness",
+        "Active participation by B.Pharm & D.Pharm student volunteers and faculty mentors"
+      ]
+    },
+    {
       id: "event-diwali",
       category: "events",
       typeLabel: "Campus Cultural Event",
