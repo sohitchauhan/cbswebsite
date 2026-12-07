@@ -1,3 +1,6 @@
+# Dependencies
+node_modules/
+
 # Local files & logs
 leads.json
 *.log
@@ -16,3 +19,4 @@ Thumbs.db
 .idea/
 
 .vercel
+.env*

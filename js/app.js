@@ -1325,10 +1325,23 @@ function setupEnquiryForms() {
 function handleFormSubmit(form, source) {
   const name = form.querySelector('[name="fullName"]')?.value?.trim() || "";
   const phone = form.querySelector('[name="phone"]')?.value?.trim() || "";
-  const course = form.querySelector('[name="course"]')?.value || "B.Pharm (4 Years)";
+  const courseSelect = form.querySelector('[name="course"]');
+  const rawCourse = courseSelect?.value || "B.Pharm";
+  const selectedLabel = courseSelect?.selectedOptions?.[0]?.textContent?.trim();
+  const courseMap = {
+    "B.Pharm": "Bachelor of Pharmacy (B.Pharm - 4 Years)",
+    "bpharm": "Bachelor of Pharmacy (B.Pharm - 4 Years)",
+    "D.Pharm": "Diploma in Pharmacy (D.Pharm - 2 Years)",
+    "dpharm": "Diploma in Pharmacy (D.Pharm - 2 Years)",
+    "B.Pharm-LEET": "B.Pharm Lateral Entry (LEET - 2nd Year)",
+    "leet": "B.Pharm Lateral Entry (LEET - 2nd Year)",
+    "Other-Courses": "Other Courses (BCA, BBA, B.Ed, BMLT - iote.in)",
+    "other-courses": "Other Courses (BCA, BBA, B.Ed, BMLT - iote.in)"
+  };
+  const course = courseMap[rawCourse] || selectedLabel || rawCourse;
   const city = form.querySelector('[name="city"]')?.value?.trim() || "Faridabad, Delhi NCR";
 
-  if (!phone || phone.length < 10) {
+  if (!phone || phone.replace(/\D/g, "").length < 10) {
     alert("Please provide a valid 10-digit mobile number so our admissions counselor can connect with you.");
     return;
   }
@@ -1354,7 +1367,7 @@ function handleFormSubmit(form, source) {
     status: "New"
   };
 
-  // 1. Silently record lead in LocalStorage & server file as secure internal backup
+  // 1. Silently record lead in LocalStorage & persistent cloud API (/api/enquiry) for ERP Portal
   try {
     const existing = JSON.parse(localStorage.getItem("cbs_leads") || "[]");
     existing.unshift(leadData);
@@ -1364,7 +1377,8 @@ function handleFormSubmit(form, source) {
   fetch("/api/enquiry", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(leadData)
+    body: JSON.stringify(leadData),
+    keepalive: true
   }).catch(() => { });
 
   // 2. Pre-generate formatted WhatsApp message directly to Admin (+91 9310123196)
