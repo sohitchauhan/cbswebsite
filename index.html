@@ -224,6 +224,10 @@
   }
   </script>
 
+  <!-- Preload Critical Above-the-Fold Resources -->
+  <link rel="preload" as="image" href="./assets/images/logo.webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="./assets/images/cbs_campus_gate.webp" fetchpriority="high" />
+
   <!-- Fonts & Icons (Poppins Google Font - Performance Optimized) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -232,7 +236,7 @@
     rel="stylesheet" />
 
   <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/style.css?v=20261211" />
 </head>
 
 <body>
@@ -277,8 +281,8 @@
       <div class="container header-inner">
         <div class="brand-wrapper">
           <div class="brand-logo-container">
-            <img id="site-logo-img" src="./assets/images/logo.png" alt="CBS College of Pharmacy Logo"
-              class="brand-crest-img" />
+            <img id="site-logo-img" src="./assets/images/logo.webp" alt="CBS College of Pharmacy Logo"
+              class="brand-crest-img" width="64" height="64" fetchpriority="high" decoding="sync" />
           </div>
           <div class="brand-titles">
             <span class="society-subtitle">Bhopal Singh Jankalyan Shiksha Samiti</span>
@@ -533,7 +537,7 @@
       <div class="mobile-drawer-header">
         <div style="display:flex;align-items:center;gap:0.75rem;">
           <div class="brand-logo-container" style="width:58px;height:58px;">
-            <img id="mobile-logo-img" src="./assets/images/logo.png" alt="CBS College Logo" class="brand-crest-img" />
+            <img id="mobile-logo-img" src="./assets/images/logo.webp" alt="CBS College Logo" class="brand-crest-img" loading="lazy" decoding="async" />
           </div>
           <div>
             <div style="font-size:0.86rem;font-weight:800;color:#ffffff;line-height:1.25;">CBS College of Pharmacy &amp; Technology</div>
@@ -744,7 +748,7 @@
         <!-- Real Campus Gate Preview Card -->
         <div class="cbs-gate-banner-card">
           <img src="./assets/images/cbs_campus_gate.webp" alt="CBS College of Pharmacy &amp; Technology Campus Gate"
-            class="cbs-gate-thumb" />
+            class="cbs-gate-thumb" fetchpriority="high" decoding="sync" />
           <div class="cbs-gate-info">
             <div class="cbs-gate-tag"><i data-lucide="check-circle" style="width:13px;height:13px;"></i> Verified
               Official Campus</div>
@@ -1590,7 +1594,7 @@
         <div class="footer-brand">
           <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;">
             <div class="brand-logo-container" style="width:68px;height:68px;">
-              <img id="footer-logo-img" src="./assets/images/logo.png" alt="CBS College of Pharmacy &amp; Technology Logo" class="brand-crest-img" />
+              <img id="footer-logo-img" src="./assets/images/logo.webp" alt="CBS College of Pharmacy &amp; Technology Logo" class="brand-crest-img" loading="lazy" decoding="async" />
             </div>
             <h3 style="margin-bottom:0;">CBS College of Pharmacy &amp; Technology</h3>
           </div>
@@ -1863,8 +1867,8 @@
         </button>
         <div class="chairman-modal-header-content">
           <div class="chairman-avatar-wrap">
-            <img src="./assets/images/leadership/chairman.png" alt="Mr. Amit Bainsla - Chairman"
-              class="chairman-modal-avatar" onerror="this.onerror=null;this.src='./assets/images/logo.png';" />
+            <img src="./assets/images/leadership/chairman.webp" alt="Mr. Amit Bainsla - Chairman"
+              class="chairman-modal-avatar" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='./assets/images/logo.webp';" />
             <div class="chairman-avatar-crown">
               <i data-lucide="crown" style="width:14px;height:14px;"></i>
             </div>
@@ -2246,7 +2250,7 @@
     <div class="floating-hub-panel" id="floating-hub-panel">
       <div class="hub-panel-header">
         <div class="hub-avatar">
-          <img src="./assets/images/logo.png" alt="CBS College Logo" />
+          <img src="./assets/images/logo.webp" alt="CBS College Logo" loading="lazy" decoding="async" />
           <span class="hub-status-online"></span>
         </div>
         <div>
@@ -2329,11 +2333,11 @@
   </button>
 
   <!-- Scripts -->
-  <script src="./js/lucide.min.js"></script>
-  <script src="./js/data.js"></script>
-  <script src="./js/app.js"></script>
+  <script defer src="./js/lucide.min.js"></script>
+  <script defer src="./js/data.js?v=20261211"></script>
+  <script defer src="./js/app.js?v=20261211"></script>
   <!-- Anti-Download & Anti-Screenshot Shield -->
-  <script src="./js/anti-capture.js"></script>
+  <script defer src="./js/anti-capture.js?v=20261211"></script>
 </body>
 
 </html>

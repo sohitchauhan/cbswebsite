@@ -8993,3 +8993,47 @@ svg {
     justify-content: center !important;
   }
 }
+
+/* ==========================================================================
+   Performance: Off-screen Rendering & Smooth Mobile Scrolling
+   ========================================================================== */
+#about,
+#programs,
+#leadership,
+#departments,
+#infrastructure,
+#faculty,
+#toppers,
+#circulars,
+#recruiters,
+#approvals,
+#testimonials,
+#faqs,
+#contact,
+.site-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 650px;
+}
+
+.banner-slides-track,
+.leadership-slides-track,
+.marquee-track,
+.ticker-track {
+  will-change: transform;
+}
+
+@media (max-width: 900px) {
+  .navbar,
+  .hero-badge-pill,
+  .cbs-gate-banner-card,
+  .hero-admission-card,
+  .banner-quick-card,
+  .gallery-category-pill,
+  .program-duration-tag,
+  .notice-sidebar-card,
+  .banner-slide-counter,
+  .photo-tag-pill {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}

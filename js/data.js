@@ -223,7 +223,7 @@ const CBS_DATA = {
       experience: "Ex-HCL Technologies & Imperial Auto",
       tag: "CHAIRMAN'S DESK",
       tagColor: "#f59e0b",
-      image: "./assets/images/leadership/chairman.png",
+      image: "./assets/images/leadership/chairman.webp",
       heading: "Empowering Healthcare Visionaries for Tomorrow's India",
       quote: "At CBS College of Pharmacy & Technology, our foundational mission is to democratize premier pharmaceutical education and build healthcare leaders with unflinching ethical integrity. Under Bhopal Singh Jankalyan Shiksha Samiti, we have fostered an ecosystem of high-tech laboratories, modern pilot plant machine rooms, and compassionate mentors so that every student who graduates from CBS becomes a beacon of innovation and healthcare leadership.",
       highlights: [
@@ -247,7 +247,7 @@ const CBS_DATA = {
         subTitle: "Single-Year Data",
         globalRank: "398902",
         subFieldRank: "3583",
-        image: "./assets/images/leadership/top_scientist_badge.png"
+        image: "./assets/images/leadership/top_scientist_badge.webp"
       },
       researchProfiles: [
         {
@@ -269,7 +269,7 @@ const CBS_DATA = {
       ],
       tag: "PRINCIPAL'S DESK",
       tagColor: "#3b82f6",
-      image: "./assets/images/leadership/principal.png",
+      image: "./assets/images/leadership/principal.webp",
       heading: "Fostering Scientific Temper, Research Rigor & Industry Readiness",
       quote: "Pharmaceutical sciences are the bedrock of global healthcare and life-saving discovery. As Principal, my commitment is to deliver an uncompromising standard of pedagogy combining analytical mastery with extensive hands-on laboratory experimentation. With 15+ specialized laboratories, corporate tie-ups with leading pharma MNCs, and rigorous curriculum affiliated to Pt. B.D. Sharma UHS Rohtak and HSBTE Panchkula, we nurture professionals primed for global excellence.",
       highlights: [
@@ -452,14 +452,14 @@ const CBS_DATA = {
       id: "herbal-garden",
       title: "Botanical Herbal Garden",
       category: "Specialized",
-      image: "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=800&q=80",
+      image: "./assets/images/gallery/herbal_garden.webp",
       description: "Well-maintained botanical plot with 150+ identified medicinal plant species, drip irrigation, and classification signage for authentic pharmacognostic training."
     },
     {
       id: "classrooms",
       title: "Smart ICT-Enabled Classrooms",
       category: "Academic",
-      image: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=800&q=80",
+      image: "./assets/images/gallery/smart_classroom.webp",
       description: "Acoustically designed amphitheater-style lecture halls outfitted with interactive interactive flat panels, multimedia projection, and ergonomic executive seating."
     },
     {
@@ -872,21 +872,21 @@ const CBS_DATA = {
       batch: "B.Pharm Batch of 2022",
       role: "Quality Assurance Specialist at Cipla Ltd",
       quote: "The hands-on instrumentation training in HPLC and UV-Vis spectrophotometry at CBS College of Pharmacy & Technology gave me a massive headstart during my industrial interview. The faculty is relentlessly supportive.",
-      avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80"
+      avatar: "./assets/images/gallery/avatar_priya.webp"
     },
     {
       name: "Amit Rawat",
       batch: "D.Pharm Batch of 2021",
       role: "Registered Pharmacist & Medical Store Chain Owner",
       quote: "Getting my registered pharmacist license right after my 2-year diploma enabled me to start my own retail pharmacy enterprise in Faridabad. CBS College of Pharmacy & Technology shaped my drug law and ethics foundations perfectly.",
-      avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80"
+      avatar: "./assets/images/gallery/avatar_amit.webp"
     },
     {
       name: "Divya Tanwar",
       batch: "B.Pharm Batch of 2023",
       role: "Clinical Data Analyst at Abbott Healthcare",
       quote: "From mock GPAT examinations to hospital clinical rounds, CBS College of Pharmacy & Technology provided an environment of uncompromising academic rigor. I am proud to be a CBSian!",
-      avatar: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80"
+      avatar: "./assets/images/gallery/avatar_divya.webp"
     }
   ],
 
@@ -994,7 +994,7 @@ const CBS_DATA = {
       title: "Navratri Dandiya Raas & Garba Night Extravaganza",
       date: "Navratri Festival",
       badgeColor: "#ec4899",
-      image: "./assets/images/events/event_dandiya.jpg",
+      image: "./assets/images/events/event_dandiya.webp",
       location: "CBS College of Pharmacy & Technology Open-Air Arena",
       summary: "Grand festive Dandiya Raas and Garba night featuring traditional folk music rhythms, colourful ethnic Gujarati & Rajasthani attire, prizes for best dancers, and joyful campus harmony.",
       highlights: [
@@ -1045,7 +1045,7 @@ const CBS_DATA = {
       title: "'Spandan' Annual Cultural, Arts & Talent Festival",
       date: "Annual Fest",
       badgeColor: "#7c3aed",
-      image: "./assets/images/events/event_annual_fest.jpg",
+      image: "./assets/images/events/event_annual_fest.webp",
       location: "CBS Campus Auditorium & Stage",
       summary: "Celebrated 3-day annual campus festival featuring inter-college music battles, theatrical street plays, literary debates, sports tournaments, and annual academic merit felicitations.",
       highlights: [

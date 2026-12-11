@@ -5,27 +5,35 @@
  */
 
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Initialize Lucide Icons
-  if (typeof lucide !== "undefined") {
-    lucide.createIcons();
+  // 1. Batch all Lucide icon scans during initial render into a single pass
+  const origCreateIcons = typeof lucide !== "undefined" ? lucide.createIcons : null;
+  if (origCreateIcons) {
+    lucide.createIcons = () => {};
   }
 
   // 2. Render Dynamic Components
-  renderStatsRibbon();
-  renderLatestBanners();
-  renderLeadershipMessages();
-  renderPrograms();
-  renderDepartments();
-  renderGallery();
-  renderFaculty();
-  renderHomeToppersPreview();
-  renderHomeExamResults();
-  renderEventsAndActivities();
-  renderCirculars();
-  renderRecruiterMarquee();
-  renderApprovals();
-  renderTestimonials();
-  renderFaqs();
+  try {
+    renderStatsRibbon();
+    renderLatestBanners();
+    renderLeadershipMessages();
+    renderPrograms();
+    renderDepartments();
+    renderGallery();
+    renderFaculty();
+    renderHomeToppersPreview();
+    renderHomeExamResults();
+    renderEventsAndActivities();
+    renderCirculars();
+    renderRecruiterMarquee();
+    renderApprovals();
+    renderTestimonials();
+    renderFaqs();
+  } finally {
+    if (origCreateIcons) {
+      lucide.createIcons = origCreateIcons;
+      origCreateIcons();
+    }
+  }
 
   // 3. Attach Event Listeners
   setupNavigation();
@@ -72,7 +80,7 @@ function renderPrograms() {
     return `
     <div class="program-card ${isExt ? 'program-card-external' : ''}" id="card-${p.id}">
       <div class="program-card-media" ${isExt ? `onclick="window.open('${p.externalUrl}', '_blank')"` : `onclick="openProgramDetailsModal('${p.id}')"`} style="${isExt ? 'cursor:pointer;' : ''}">
-        <img src="${p.image}" alt="${p.title}" loading="lazy" />
+        <img src="${p.image}" alt="${p.title}" loading="lazy" decoding="async" />
         <span class="program-badge-floating">${p.badge}</span>
         <span class="program-duration-tag">${p.duration}</span>
         ${isExt ? `
@@ -176,7 +184,7 @@ function renderGallery(activeCategory = "all") {
 
   container.innerHTML = filtered.map(item => `
     <div class="gallery-card" onclick="openLightbox('${item.image}', '${item.title}')">
-      <img src="${item.image}" alt="${item.title}" loading="lazy" />
+      <img src="${item.image}" alt="${item.title}" loading="lazy" decoding="async" />
       <span class="gallery-category-pill">${item.category}</span>
       <div class="gallery-card-overlay">
         <h4>${item.title}</h4>
@@ -288,6 +296,7 @@ function renderFaculty(searchTerm = "", departmentFilter = "all") {
                    alt="${f.name}" 
                    class="faculty-portrait-photo" 
                    loading="lazy" 
+                   decoding="async" 
                    onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" />
               <div class="faculty-avatar-monogram" style="display:none; background:${theme.gradient};">
                 ${initials}
@@ -629,7 +638,7 @@ function renderEventsAndActivities(category = "all") {
   container.innerHTML = filtered.map(item => `
     <div class="event-activity-card cbs-reveal cbs-reveal-scale" id="${item.id}">
       <div class="event-card-media" onclick="openLightbox('${item.image}', '${item.title.replace(/'/g, "\\'")}')">
-        <img src="${item.image}" alt="${item.title}" loading="lazy" />
+        <img src="${item.image}" alt="${item.title}" loading="lazy" decoding="async" />
         <span class="event-type-badge" style="background:${item.badgeColor || '#f59e0b'};">
           ${item.category === 'events' ? '<i data-lucide="sparkles" style="width:13px;height:13px;"></i>' : '<i data-lucide="book-open" style="width:13px;height:13px;"></i>'}
           <span>${item.typeLabel}</span>
@@ -721,7 +730,7 @@ function renderTestimonials() {
       <i data-lucide="quote" class="quote-icon"></i>
       <p class="testimonial-quote">"${t.quote}"</p>
       <div class="testimonial-author">
-        <img class="author-avatar" src="${t.avatar}" alt="${t.name}" loading="lazy" />
+        <img class="author-avatar" src="${t.avatar}" alt="${t.name}" loading="lazy" decoding="async" />
         <div class="author-info">
           <h4>${t.name}</h4>
           <div class="batch">${t.batch}</div>
@@ -1640,7 +1649,7 @@ function renderLeadershipMessages() {
       <div class="leadership-card-inner">
         <div class="leadership-media-col">
           <div class="leadership-photo-frame">
-            <img src="${m.image}" alt="${m.name}" class="leadership-photo-img" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='./assets/images/logo.png';" />
+            <img src="${m.image}" alt="${m.name}" class="leadership-photo-img" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='./assets/images/logo.webp';" />
             <div class="leadership-role-badge" style="background:${m.tagColor || '#f59e0b'};">
               <i data-lucide="award" style="width:13px;height:13px;"></i>
               <span>${m.tag}</span>
