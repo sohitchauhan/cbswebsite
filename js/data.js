@@ -423,6 +423,28 @@ const CBS_DATA = {
       experience: "Fresher",
       expYears: 0,
       image: "./assets/images/faculty/fac_sonia.jpg"
+    },
+    {
+      id: 14,
+      name: "Mr. Manoj Sharma",
+      designation: "Assistant Professor",
+      department: "Pharmacology",
+      qualification: "M.Pharm",
+      specialization: "Pharmacology",
+      experience: "2.5 Years",
+      expYears: 2.5,
+      image: "./assets/images/faculty/fac_manoj_sharma.webp"
+    },
+    {
+      id: 15,
+      name: "Mr. Vikash Sehrawat",
+      designation: "Assistant Professor",
+      department: "Pharmaceutical Chemistry",
+      qualification: "Master's in Pharmaceutical Chemistry",
+      specialization: "Pharmaceutical Chemistry",
+      experience: "1.6 Years",
+      expYears: 1.6,
+      image: "./assets/images/faculty/fac_vikash_sehrawat.webp"
     }
   ],
 

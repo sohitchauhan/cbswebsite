@@ -249,7 +249,7 @@ function renderFaculty(searchTerm = "", departmentFilter = "all") {
         <p style="color:var(--slate-500);font-size:0.875rem; max-width: 420px; margin: 0 auto 1.25rem;">Try another keyword or reset the search to view all faculty mentors.</p>
         <button type="button" class="btn-primary-hero" onclick="clearFacultySearch()" style="padding: 0.55rem 1.25rem; font-size: 0.85rem; margin: 0 auto;">
           <i data-lucide="rotate-ccw" style="width:14px;height:14px;"></i>
-          <span>Show All 13 Faculty</span>
+          <span>Show All ${allFaculty.length} Faculty</span>
         </button>
       </div>
     `;
