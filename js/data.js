@@ -876,6 +876,10 @@ const CBS_DATA = {
   ],
 
   recruiters: [
+    { name: "Sterile India Pvt Ltd", logo: "STERILE INDIA", type: "Sterile Formulations" },
+    { name: "Sceptre Medical India", logo: "SCEPTRE MEDICAL INDIA", type: "Medical & Healthcare" },
+    { name: "Sceptre Medical Devices", logo: "SCEPTRE MEDICAL DEVICES", type: "Medical Devices" },
+    { name: "Tabilac Pharmaceuticals Pvt Ltd", logo: "TABILAC PHARMA", type: "Pharmaceuticals" },
     { name: "Sun Pharma", logo: "SUN PHARMA", type: "Top MNC" },
     { name: "Cipla", logo: "CIPLA", type: "Healthcare Giant" },
     { name: "Mankind Pharma", logo: "MANKIND", type: "Formulations" },
