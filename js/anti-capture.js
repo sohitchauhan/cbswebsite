@@ -81,7 +81,7 @@
     // PrintScreen Key
     if (e.key === 'PrintScreen' || e.keyCode === 44) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText('Protected Content © CBS Group of Institutions (PCI-319)');
+        navigator.clipboard.writeText('Protected Content © CBS Group of Institutions (PCI-299)');
       }
       showToast('Screenshots are restricted. Visual content is protected.');
       return;
@@ -123,7 +123,7 @@
   window.addEventListener('keyup', function (e) {
     if (e.key === 'PrintScreen' || e.keyCode === 44) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText('Protected Content © CBS Group of Institutions (PCI-319)');
+        navigator.clipboard.writeText('Protected Content © CBS Group of Institutions (PCI-299)');
       }
     }
   });

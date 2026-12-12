@@ -9,7 +9,7 @@ const CBS_DATA = {
     legalSociety: "Bhopal Singh Jankalyan Shiksha Samiti",
     tagline: "Excellence in Pharmaceutical Education, Research & Healthcare Innovation",
     established: "2014",
-    pciCode: "PCI-319",
+    pciCode: "PCI-299",
     hsbteCode: "128",
     affiliation: {
       bpharm: "Pt. B.D. Sharma University of Health Sciences, Rohtak",
@@ -46,7 +46,7 @@ const CBS_DATA = {
       duration: "4 Years (8 Semesters)",
       seats: "60 Seats / Year",
       affiliation: "Pt. B.D. Sharma UHS Rohtak",
-      approval: "Pharmacy Council of India (PCI-319)",
+      approval: "Pharmacy Council of India (PCI-299)",
       image: "./assets/images/courses/course_bpharm.webp",
       summary: "Comprehensive 4-year degree preparing future formulation scientists, drug regulatory specialists, hospital clinicians, and pharma entrepreneurs with extensive laboratory exposure.",
       eligibility: "Candidate must have passed 10+2 (Senior Secondary) examination with Physics and Chemistry as compulsory subjects along with one of Mathematics or Biology, securing minimum 50% marks (45% for reserved category).",
@@ -80,7 +80,7 @@ const CBS_DATA = {
       duration: "2 Years (Annual System)",
       seats: "60 Seats / Year",
       affiliation: "Haryana State Board of Technical Education (HSBTE), Panchkula",
-      approval: "Pharmacy Council of India (PCI-319)",
+      approval: "Pharmacy Council of India (PCI-299)",
       image: "./assets/images/courses/course_dpharm.jpg",
       summary: "Practice-driven 2-year diploma focused on medicine compounding, hospital drug dispensing, patient counseling, and retail pharmacy licensure.",
       eligibility: "Candidate must have passed 10+2 (Science Stream) examination with Physics, Chemistry and Biology/Mathematics from a recognized Education Board.",
@@ -933,7 +933,7 @@ const CBS_DATA = {
       type: "Statutory Apex Regulatory Body",
       scope: "Approval of B.Pharm and D.Pharm courses under Section 12 of Pharmacy Act",
       status: "Approved & Active (Session 2026-27 & 2027-28)",
-      code: "PCI-319",
+      code: "PCI-299",
       certificateUrl: "#circ-01"
     },
     {
