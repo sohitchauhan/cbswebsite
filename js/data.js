@@ -293,17 +293,6 @@ const CBS_DATA = {
       image: "./assets/images/faculty/fac_1.jpg"
     },
     {
-      id: 2,
-      name: "Ms. Payal Ahlawat",
-      designation: "Associate Professor",
-      department: "Pharmacology",
-      qualification: "M.Pharm (Pharmacology)",
-      specialization: "Pharmacology",
-      experience: "15 Years",
-      expYears: 15,
-      image: "./assets/images/faculty/fac_2.jpg"
-    },
-    {
       id: 3,
       name: "Ms. Preeti Arora",
       designation: "Associate Professor",
@@ -324,17 +313,6 @@ const CBS_DATA = {
       experience: "10 Years",
       expYears: 10,
       image: "./assets/images/faculty/fac_suruchi.jpg"
-    },
-    {
-      id: 5,
-      name: "Dr. Akshaya",
-      designation: "Associate Professor",
-      department: "Pharmacy Practice",
-      qualification: "Pharm.D",
-      specialization: "Pharmacy Practice",
-      experience: "6 Years",
-      expYears: 6,
-      image: "./assets/images/faculty/fac_akshaya.jpg"
     },
     {
       id: 6,
