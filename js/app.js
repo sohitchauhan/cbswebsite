@@ -270,7 +270,7 @@ function renderFaculty(searchTerm = "", departmentFilter = "all") {
       return { gradient: "linear-gradient(135deg, #b45309, #f59e0b)", tagClass: "pharmacognosy", icon: "leaf" };
     } else if (d.includes("practice")) {
       return { gradient: "linear-gradient(135deg, #0284c7, #38bdf8)", tagClass: "practice", icon: "stethoscope" };
-    } else if (d.includes("regulatory") || d.includes("dra")) {
+    } else if (d.includes("regulatory") || d.includes("dra") || d.includes("quality")) {
       return { gradient: "linear-gradient(135deg, #db2777, #f43f5e)", tagClass: "dra", icon: "file-check" };
     } else {
       return { gradient: "linear-gradient(135deg, #334155, #64748b)", tagClass: "core", icon: "book-open" };

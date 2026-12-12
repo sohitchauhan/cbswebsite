@@ -445,6 +445,17 @@ const CBS_DATA = {
       experience: "1.6 Years",
       expYears: 1.6,
       image: "./assets/images/faculty/fac_vikash_sehrawat.webp"
+    },
+    {
+      id: 16,
+      name: "Ms. Nisha",
+      designation: "Assistant Professor",
+      department: "Quality Assurance",
+      qualification: "M.Pharm",
+      specialization: "Quality Assurance",
+      experience: "Fresher",
+      expYears: 0,
+      image: "./assets/images/faculty/fac_nisha.webp"
     }
   ],
 
