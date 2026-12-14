@@ -485,39 +485,37 @@ const CBS_DATA = {
   banners: [
     {
       id: "banner-01",
-      title: "CBS Group of Institutions - Official Campus Notice",
+      title: "CBS College of Pharmacy & Technology - Visionary Leadership",
       image: "./assets/images/banners/cbs_banner_1.webp",
       category: "all"
     },
     {
       id: "banner-02",
-      title: "CBS College of Pharmacy & Technology - Admissions & Academic Conclave",
+      title: "CBS College of Pharmacy & Technology - Top 2% Scientists Recognition",
       image: "./assets/images/banners/cbs_banner_new.webp",
       category: "all"
     },
-
     {
       id: "banner-03",
-      title: "World-Class Pharmaceutical Laboratories & Campus Spotlight",
+      title: "MoU Signing Ceremony - Tabilac Pharmaceuticals & Sterile India Pvt Ltd",
+      image: "./assets/images/banners/cbs_banner_mou.webp",
+      category: "all"
+    },
+    {
+      id: "banner-04",
+      title: "Research Incentive Policy - CBS College of Pharmacy & Technology",
       image: "./assets/images/banners/cbs_banner_5.webp",
       category: "all"
     },
-
     {
       id: "banner-05",
-      title: "Career Excellence & Placements Showcase",
-      image: "./assets/images/banners/cbs_banner_3.webp",
-      category: "all"
-    },
-    {
-      id: "banner-06",
-      title: "CBS College of Pharmacy & Technology - Admissions & Academic Conclave",
+      title: "Expert Lecture on World Diabetes Day - CBS College of Pharmacy & Technology",
       image: "./assets/images/banners/cbs_banner_6.webp",
       category: "all"
     },
     {
-      id: "banner-07",
-      title: "CBS College of Pharmacy & Technology - Admissions & Academic Conclave",
+      id: "banner-06",
+      title: "Campus Placement Drive - Building Careers & Shaping Futures",
       image: "./assets/images/banners/cbs_banner_7.webp",
       category: "all"
     }
