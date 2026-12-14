@@ -498,7 +498,7 @@ const CBS_DATA = {
     {
       id: "banner-03",
       title: "MoU Signing Ceremony - Tabilac Pharmaceuticals & Sterile India Pvt Ltd",
-      image: "./assets/images/banners/cbs_banner_mou.webp",
+      image: "./assets/images/banners/cbs_banner_mou_v2.webp",
       category: "all"
     },
     {
