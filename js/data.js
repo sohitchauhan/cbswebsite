@@ -1151,6 +1151,59 @@ const CBS_DATA = {
       topSubjects: "Pharmaceutical Analysis, Pharmaceutics, Communication Skills"
     },
 
+    // --- 2nd Semester Toppers (Batch 2024–2028) ---
+    {
+      id: 10,
+      name: "Anjali",
+      course: "B.Pharm",
+      courseFull: "Bachelor of Pharmacy",
+      semester: "2nd Sem",
+      semCode: "sem-2",
+      batch: "Batch 2024–2028",
+      rank: 1,
+      rankLabel: "1st Rank",
+      percentage: "81.9%",
+      image: "./assets/images/toppers/topper_anjali.webp",
+      session: "Academic Session 2024–25",
+      board: "Pt. B.D. Sharma UHSR, Rohtak",
+      award: "1st Rank",
+      awardColor: "#f59e0b"
+    },
+    {
+      id: 11,
+      name: "Shivam",
+      course: "B.Pharm",
+      courseFull: "Bachelor of Pharmacy",
+      semester: "2nd Sem",
+      semCode: "sem-2",
+      batch: "Batch 2024–2028",
+      rank: 2,
+      rankLabel: "2nd Rank",
+      percentage: "81.65%",
+      image: "./assets/images/toppers/topper_shivam.webp",
+      session: "Academic Session 2024–25",
+      board: "Pt. B.D. Sharma UHSR, Rohtak",
+      award: "2nd Rank",
+      awardColor: "#0284c7"
+    },
+    {
+      id: 12,
+      name: "Faizen",
+      course: "B.Pharm",
+      courseFull: "Bachelor of Pharmacy",
+      semester: "2nd Sem",
+      semCode: "sem-2",
+      batch: "Batch 2024–2028",
+      rank: 3,
+      rankLabel: "3rd Rank",
+      percentage: "77.9%",
+      image: "./assets/images/toppers/topper_faizen.webp",
+      session: "Academic Session 2024–25",
+      board: "Pt. B.D. Sharma UHSR, Rohtak",
+      award: "3rd Rank",
+      awardColor: "#ea580c"
+    },
+
     // --- 4th Semester Toppers (Batch 2023–2027) ---
     {
       id: 4,
