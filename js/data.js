@@ -497,30 +497,36 @@ const CBS_DATA = {
     },
     {
       id: "banner-03",
+      title: "D.Pharm Industrial Visit to Yakult Danone India - CBS College of Pharmacy & Technology",
+      image: "./assets/images/banners/cbs_banner_yakult_visit.webp",
+      category: "all"
+    },
+    {
+      id: "banner-04",
       title: "16 December Vijay Diwas - CBS College of Pharmacy & Technology",
       image: "./assets/images/banners/cbs_banner_vijay_diwas.webp",
       category: "all"
     },
     {
-      id: "banner-04",
+      id: "banner-05",
       title: "MoU Signing Ceremony - Tabilac Pharmaceuticals & Sterile India Pvt Ltd",
       image: "./assets/images/banners/cbs_banner_mou_v2.webp",
       category: "all"
     },
     {
-      id: "banner-05",
+      id: "banner-06",
       title: "Research Incentive Policy - CBS College of Pharmacy & Technology",
       image: "./assets/images/banners/cbs_banner_5.webp",
       category: "all"
     },
     {
-      id: "banner-06",
+      id: "banner-07",
       title: "Expert Lecture on World Diabetes Day - CBS College of Pharmacy & Technology",
       image: "./assets/images/banners/cbs_banner_6.webp",
       category: "all"
     },
     {
-      id: "banner-07",
+      id: "banner-08",
       title: "Campus Placement Drive - Building Careers & Shaping Futures",
       image: "./assets/images/banners/cbs_banner_7.webp",
       category: "all"
