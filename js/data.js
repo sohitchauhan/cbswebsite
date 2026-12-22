@@ -503,8 +503,8 @@ const CBS_DATA = {
     },
     {
       id: "banner-04",
-      title: "16 December Vijay Diwas - CBS College of Pharmacy & Technology",
-      image: "./assets/images/banners/cbs_banner_vijay_diwas.webp",
+      title: "One-Day Entrepreneurship Awareness Programme (EAP) - CBS College & NSIC",
+      image: "./assets/images/banners/cbs_banner_eap_nsic.webp",
       category: "all"
     },
     {
