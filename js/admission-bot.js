@@ -465,18 +465,23 @@
       botState.draft.phone = digits.length === 12 && digits.startsWith("91") ? digits.slice(2) : trimmed;
       botState.flowStep = "city";
       replyWithDelay(
-        `Mobile number noted: <strong>${escapeHtml(botState.draft.phone)}</strong>.<br><br><strong>Step 4/4:</strong> Aap kis <strong>City / District</strong> se hain? (Ya neeche select karein)`,
+        `Mobile number noted: <strong>${escapeHtml(botState.draft.phone)}</strong>.<br><br><strong>Step 4/4:</strong> Please select your <strong>City / District</strong> (or click <strong>Any</strong> to enter your location):`,
         [
           { label: "Faridabad", action: "pick_city", value: "Faridabad", primary: true },
           { label: "Ballabgarh", action: "pick_city", value: "Ballabgarh, Faridabad" },
           { label: "Palwal", action: "pick_city", value: "Palwal" },
-          { label: "Delhi NCR", action: "pick_city", value: "Delhi NCR" }
+          { label: "Delhi NCR", action: "pick_city", value: "Delhi NCR" },
+          { label: "Any", action: "custom_city", value: "Any" }
         ]
       );
       return true;
     }
 
     if (botState.flowStep === "city") {
+      const inputEl = document.getElementById("cbs-ai-input");
+      if (inputEl) {
+        inputEl.placeholder = "Ask B.Pharm, D.Pharm, eligibility or apply...";
+      }
       const payload = {
         name: botState.draft.name,
         phone: botState.draft.phone,
@@ -702,7 +707,54 @@
       handleGuidedStepInput(value);
       return;
     }
+    if (action === "custom_city") {
+      addChatMessage("user", "Any");
+      botState.flowStep = "city";
+      const inputEl = document.getElementById("cbs-ai-input");
+      if (inputEl) {
+        inputEl.placeholder = "Enter your City / Location here...";
+      }
+      showTypingIndicator();
+      setTimeout(() => {
+        hideTypingIndicator();
+        const formHtml = `
+          <div class="cbs-ai-form-card">
+            <div class="cbs-ai-form-title">Enter Your Location</div>
+            <form class="cbs-ai-inline-form cbs-ai-city-form">
+              <input type="text" name="customCity" class="cbs-ai-field" placeholder="Enter City / Town / District *" required />
+              <button type="submit" class="cbs-ai-submit-btn">Confirm Location &amp; Submit</button>
+            </form>
+          </div>
+        `;
+        const msgEl = addChatMessage("bot", formHtml, [{ label: "Cancel", action: "cancel_flow", value: "cancel" }]);
+        const cityForm = msgEl && msgEl.querySelector(".cbs-ai-city-form");
+        const cityInput = cityForm && cityForm.querySelector('[name="customCity"]');
+        if (cityInput) {
+          setTimeout(() => cityInput.focus(), 100);
+        }
+        if (cityForm) {
+          cityForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const val = cityInput ? cityInput.value.trim() : "";
+            if (!val) return;
+            const btn = cityForm.querySelector(".cbs-ai-submit-btn");
+            if (btn) {
+              btn.disabled = true;
+              btn.textContent = "Submitted";
+            }
+            if (cityInput) cityInput.disabled = true;
+            addChatMessage("user", val);
+            handleGuidedStepInput(val);
+          });
+        }
+      }, 220);
+      return;
+    }
     if (action === "cancel_flow") {
+      const inputEl = document.getElementById("cbs-ai-input");
+      if (inputEl) {
+        inputEl.placeholder = "Ask B.Pharm, D.Pharm, eligibility or apply...";
+      }
       addChatMessage("user", "Cancel");
       handleGuidedStepInput("cancel");
       return;
