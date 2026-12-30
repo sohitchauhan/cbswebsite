@@ -1365,14 +1365,16 @@ function handleFormSubmit(form, source) {
     hour12: true
   });
 
+  const isIote = /other-courses|iote|bca|bba|b\.?ed|bmlt/i.test(`${rawCourse} ${course}`);
   const leadData = {
     id: "lead-" + Date.now(),
     name: name,
     phone: phone,
     course: course,
     city: city,
+    institute: isIote ? "IOTE" : "CBS",
     date: dateFormatted,
-    source: source === "hero" ? "Hero Direct Desk" : "Admission Modal",
+    source: (source === "hero" ? "Hero Direct Desk" : "Admission Modal") + (isIote ? " (IOTE)" : ""),
     status: "New"
   };
 

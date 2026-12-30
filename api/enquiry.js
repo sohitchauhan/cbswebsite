@@ -56,6 +56,21 @@ async function parseBody(req) {
 }
 
 /**
+ * Resolves the target institution ("IOTE" for allied/other courses, else "CBS").
+ */
+function resolveInstitute(rawInstitute, course, source) {
+  const explicit = String(rawInstitute || "").trim().toUpperCase();
+  if (explicit === "IOTE" || explicit === "CBS") {
+    return explicit;
+  }
+  const combined = `${course || ""} ${source || ""}`.toLowerCase();
+  if (/\b(iote|other|bca|bba|b\.?ed|d\.?el\.?ed|bmlt|allied)\b/i.test(combined)) {
+    return "IOTE";
+  }
+  return "CBS";
+}
+
+/**
  * Normalizes and validates an incoming enquiry record.
  */
 function buildLeadRecord(body) {
@@ -65,6 +80,8 @@ function buildLeadRecord(body) {
   const course = String(body.course || "B.Pharm (4 Years)").trim().slice(0, 120);
   const city = String(body.city || "Faridabad, Delhi NCR").trim().slice(0, 120);
   const source = String(body.source || "Website Enquiry").trim().slice(0, 80);
+  const notes = String(body.notes || "").trim().slice(0, 1000);
+  const institute = resolveInstitute(body.institute, course, source);
 
   if (!name) {
     return { error: "Student name is required." };
@@ -95,8 +112,9 @@ function buildLeadRecord(body) {
       course,
       city,
       source,
+      institute,
       status: "New",
-      notes: "",
+      notes,
       date: dateFormatted,
       createdAt: nowIso,
       updatedAt: nowIso
@@ -215,9 +233,14 @@ module.exports = async function handler(req, res) {
       const limit = Math.min(1000, Math.max(1, parseInt(req.query?.limit, 10) || 200));
       const statusFilter = String(req.query?.status || "").trim().toLowerCase();
       const courseFilter = String(req.query?.course || "").trim().toLowerCase();
+      const instituteFilter = String(req.query?.institute || "").trim().toUpperCase();
       const searchFilter = String(req.query?.search || "").trim().toLowerCase();
 
-      const allEnquiries = await fetchAllEnquiries(1000);
+      const rawEnquiries = await fetchAllEnquiries(1000);
+      const allEnquiries = rawEnquiries.map((item) => ({
+        ...item,
+        institute: resolveInstitute(item.institute, item.course, item.source)
+      }));
 
       const counts = {
         New: 0,
@@ -226,10 +249,19 @@ module.exports = async function handler(req, res) {
         Admitted: 0,
         Closed: 0
       };
+      const instituteCounts = {
+        CBS: 0,
+        IOTE: 0
+      };
       for (const item of allEnquiries) {
         const st = item.status || "New";
         if (Object.prototype.hasOwnProperty.call(counts, st)) {
           counts[st] += 1;
+        }
+        if (item.institute === "IOTE") {
+          instituteCounts.IOTE += 1;
+        } else {
+          instituteCounts.CBS += 1;
         }
       }
 
@@ -237,11 +269,14 @@ module.exports = async function handler(req, res) {
         if (statusFilter && String(item.status || "").toLowerCase() !== statusFilter) {
           return false;
         }
+        if (instituteFilter && item.institute !== instituteFilter) {
+          return false;
+        }
         if (courseFilter && !String(item.course || "").toLowerCase().includes(courseFilter)) {
           return false;
         }
         if (searchFilter) {
-          const hay = `${item.name} ${item.phone} ${item.course} ${item.city} ${item.source}`.toLowerCase();
+          const hay = `${item.name} ${item.phone} ${item.course} ${item.city} ${item.source} ${item.institute}`.toLowerCase();
           if (!hay.includes(searchFilter)) return false;
         }
         return true;
@@ -252,6 +287,7 @@ module.exports = async function handler(req, res) {
         total: allEnquiries.length,
         filteredCount: filtered.length,
         counts,
+        instituteCounts,
         enquiries: filtered
       });
     } catch (err) {
