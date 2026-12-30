@@ -678,7 +678,7 @@
     // Greetings
     if (/^(hi|hlo|hello|hey|namaste|good morning|good afternoon|good evening|hii+)\b/i.test(q.trim())) {
       replyWithDelay(
-        `Namaste! Main <strong>CBS AI Admission Counselor</strong> hoon.<br>Main aapki <strong>B.Pharm, D.Pharm, B.Pharm LEET</strong>, eligibility, campus bus ya direct admission registration me madad kar sakta hoon. Batayein kya jaankari chahiye?`,
+        `Namaste! Welcome to <strong>CBS College of Pharmacy &amp; Technology, Faridabad (PCI-299)</strong>.<br><br>I am your <strong>AI Admission Counsellor</strong>. How can I assist you with course details, eligibility, campus facilities or your admission enquiry today?`,
         getDefaultChips()
       );
       return;
@@ -686,7 +686,7 @@
 
     // Smart Fallback
     replyWithDelay(
-      `Main samajh gaya — aap <strong>CBS College of Pharmacy & Technology (${escapeHtml(k.pciCode)})</strong> ke baare me jaanna chahte hain.<br>Neeche diye options me se choose karein ya apna sawaal poochein (jaise <em>"B.Pharm eligibility"</em>, <em>"Bus facility"</em>, ya <em>"Admission lena hai"</em>):`,
+      `I can help you with <strong>CBS College of Pharmacy &amp; Technology, Faridabad (${escapeHtml(k.pciCode)})</strong>.<br>Please choose an option below or ask about <em>B.Pharm</em>, <em>D.Pharm</em>, <em>B.Pharm LEET</em>, <em>Campus &amp; Bus</em>, or <em>Apply for Admission</em>:`,
       getDefaultChips()
     );
   }
@@ -756,10 +756,9 @@
   }
 
   function showWelcomeMessage() {
-    const k = getCollegeKnowledge();
     addChatMessage(
       "bot",
-      `Namaste! Welcome to <strong>${escapeHtml(k.name)}</strong> (<strong>${escapeHtml(k.pciCode)}</strong>).<br>Main aapka <strong>AI Admission Counselor</strong> hoon. Aap courses, eligibility, bus/hostel pooch sakte hain ya seedha <strong>Admissions ERP</strong> me apni seat enquiry register kar sakte hain.`,
+      `Namaste! Welcome to <strong>CBS College of Pharmacy &amp; Technology, Faridabad (PCI-299)</strong>.<br><br>I am your <strong>AI Admission Counsellor</strong>. I can help you with course details, eligibility, fees and the admission process.<br><br>You can also register your admission enquiry directly through our <strong>Admission Portal</strong>.`,
       getDefaultChips()
     );
     botState.initialized = true;
