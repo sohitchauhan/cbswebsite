@@ -413,7 +413,7 @@
 
   function isQuestionLikeDuringFlow(text) {
     const q = text.toLowerCase();
-    return /\?|\b(eligibility|hostel|bus|transport|address|location|placement|company|cancel|stop|band)\b/i.test(q);
+    return /\?|\b(eligibility|placement|company|cancel|stop|band)\b/i.test(q);
   }
 
   function handleGuidedStepInput(rawText) {
@@ -496,7 +496,7 @@
       { label: "Quick Admission Form", action: "open_form", value: "open_form", primary: true },
       { label: "B.Pharm Details", action: "topic", value: "bpharm" },
       { label: "D.Pharm Details", action: "topic", value: "dpharm" },
-      { label: "Campus, Bus & Hostel", action: "topic", value: "campus" },
+      { label: "Other Courses (IOTE)", action: "topic", value: "other" },
       { label: "Contact Helpline", action: "topic", value: "contact" }
     ];
   }
@@ -534,7 +534,7 @@
         • <strong>Affiliation:</strong> ${escapeHtml(k.bpharm.affiliation)} | Approved by PCI (<strong>${escapeHtml(k.pciCode)}</strong>).`,
         [
           { label: "Apply for B.Pharm LEET", action: "apply_course", value: "B.Pharm Lateral Entry (LEET - 2nd Year)", primary: true },
-          { label: "Campus, Bus & Hostel", action: "topic", value: "campus" }
+          { label: "Contact Helpline", action: "topic", value: "contact" }
         ]
       );
       return;
@@ -551,7 +551,6 @@
         • <strong>Highlights:</strong> 150-hr industrial/hospital internship, GPAT/NIPER mentorship & 15+ labs.`,
         [
           { label: "Apply for B.Pharm", action: "apply_course", value: "Bachelor of Pharmacy (B.Pharm - 4 Years)", primary: true },
-          { label: "Campus, Bus & Hostel", action: "topic", value: "campus" },
           { label: "Contact Helpline", action: "topic", value: "contact" }
         ]
       );
@@ -569,7 +568,6 @@
         • <strong>Career Scope:</strong> Registered Pharmacist (R.Ph) licensure, medical store/wholesale license & direct B.Pharm 2nd Year lateral entry.`,
         [
           { label: "Apply for D.Pharm", action: "apply_course", value: "Diploma in Pharmacy (D.Pharm - 2 Years)", primary: true },
-          { label: "Campus, Bus & Hostel", action: "topic", value: "campus" },
           { label: "Contact Helpline", action: "topic", value: "contact" }
         ]
       );
@@ -620,24 +618,7 @@
         • <strong>Active Industry MoUs & Industrial Visits:</strong> Regular plant visits (e.g., Yakult Danone India) & dedicated 150–500 hr hospital/industrial training.`,
         [
           { label: "Book Admission Counseling", action: "start_apply", value: "apply", primary: true },
-          { label: "Explore Campus & Labs", action: "topic", value: "campus" }
-        ]
-      );
-      return;
-    }
-
-    // Campus, Hostel, Bus, Labs
-    if (/\b(address|location|kahan|kha|faridabad|bus|transport|hostel|lab|labs|library|garden|facility|facilities|campus)\b/i.test(q)) {
-      recordTopic("Campus, Hostel & Transport");
-      replyWithDelay(
-        `<strong>Campus, Transport & Facilities:</strong><br>
-        • <strong>Address:</strong> ${escapeHtml(k.address)} (Near Ballabgarh / Delhi-Mathura Road corridor)<br>
-        • <strong>Transport:</strong> Dedicated GPS-tracked college bus fleet covering Faridabad, Ballabgarh, Palwal, Badarpur & South Delhi.<br>
-        • <strong>Academic Infra:</strong> 15+ GLP-standard pharma labs, pilot machine room, 8,500+ books Digital Library, Smart Classrooms & 150+ species Herbal Garden.<br>
-        • Hostel / accommodation assistance ke liye aap apni enquiry register kar sakte hain.`,
-        [
-          { label: "Book Campus Visit / Admission", action: "start_apply", value: "apply", primary: true },
-          { label: "Contact Helpline", action: "topic", value: "contact" }
+          { label: "Course Details", action: "topic", value: "courses" }
         ]
       );
       return;
@@ -678,7 +659,7 @@
     // Greetings
     if (/^(hi|hlo|hello|hey|namaste|good morning|good afternoon|good evening|hii+)\b/i.test(q.trim())) {
       replyWithDelay(
-        `Namaste! Welcome to <strong>CBS College of Pharmacy &amp; Technology, Faridabad (PCI-299)</strong>.<br><br>I am your <strong>AI Admission Counsellor</strong>. How can I assist you with course details, eligibility, campus facilities or your admission enquiry today?`,
+        `Namaste! Welcome to <strong>CBS College of Pharmacy &amp; Technology, Faridabad (PCI-299)</strong>.<br><br>I am your <strong>AI Admission Counsellor</strong>. How can I assist you with course details, eligibility or your admission enquiry today?`,
         getDefaultChips()
       );
       return;
@@ -686,7 +667,7 @@
 
     // Smart Fallback
     replyWithDelay(
-      `I can help you with <strong>CBS College of Pharmacy &amp; Technology, Faridabad (${escapeHtml(k.pciCode)})</strong>.<br>Please choose an option below or ask about <em>B.Pharm</em>, <em>D.Pharm</em>, <em>B.Pharm LEET</em>, <em>Campus &amp; Bus</em>, or <em>Apply for Admission</em>:`,
+      `I can help you with <strong>CBS College of Pharmacy &amp; Technology, Faridabad (${escapeHtml(k.pciCode)})</strong>.<br>Please choose an option below or ask about <em>B.Pharm</em>, <em>D.Pharm</em>, <em>B.Pharm LEET</em>, or <em>Apply for Admission</em>:`,
       getDefaultChips()
     );
   }
@@ -730,7 +711,7 @@
       const labelMap = {
         bpharm: "B.Pharm Eligibility & Details",
         dpharm: "D.Pharm Details",
-        campus: "Campus, Bus & Hostel",
+        other: "Other Courses (BCA, BBA, B.Ed, BMLT)",
         courses: "Courses & Eligibility",
         contact: "Contact & Helpline",
         help: "Show all admission options"
