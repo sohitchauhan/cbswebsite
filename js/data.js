@@ -28,7 +28,7 @@ const CBS_DATA = {
       hours: "Mon Ã¢â‚¬â€œ Sat: 9:00 AM Ã¢â‚¬â€œ 5:00 PM (Sunday Closed)"
     },
     stats: [
-      { number: "10+", label: "Years of Academic Legacy", icon: "award" },
+      { number: "12+", label: "Years of Academic Legacy", icon: "award" },
       { number: "100%", label: "PCI & State Affiliated", icon: "shield-check" },
       { number: "15+", label: "Modern Research Laboratories", icon: "flask-conical" },
       { number: "1200+", label: "Successful Alumni Worldwide", icon: "users" },
